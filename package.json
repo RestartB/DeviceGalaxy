@@ -30,7 +30,7 @@
     "better-auth": "1.7.16",
     "drizzle-kit": "0.31.11",
     "drizzle-orm": "0.45.4",
-    "eslint": "10.14.0",
+    "eslint": "10.16.0",
     "eslint-config-prettier": "10.1.9",
     "eslint-plugin-svelte": "3.23.1",
     "globals": "17.14.0",
