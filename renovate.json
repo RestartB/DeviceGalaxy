@@ -3,7 +3,7 @@
   "extends": ["config:best-practices"],
   "rangeStrategy": "pin",
   "minimumReleaseAge": "3 days",
-  "prConcurrentLimit": 15,
+  "prConcurrentLimit": 10,
   "ignoreDeps": ["restartb/devicegalaxy"],
   "baseBranchPatterns": ["master", "v2"],
   "packageRules": [
