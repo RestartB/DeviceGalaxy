@@ -3,9 +3,9 @@
   import { resolve } from '$app/paths';
   import { toast } from 'svelte-sonner';
 
-  import ClaimSubdomainForm from '$lib/components/forms/claim_subdomain/Form.svelte';
-  import DeleteSubdomainForm from '$lib/components/forms/delete_subdomain/Form.svelte';
-  import DiscordTokenForm from '$lib/components/forms/discord_token/Form.svelte';
+  import ClaimSubdomainForm from '#lib/components/forms/claim_subdomain/Form.svelte';
+  import DeleteSubdomainForm from '#lib/components/forms/delete_subdomain/Form.svelte';
+  import DiscordTokenForm from '#lib/components/forms/discord_token/Form.svelte';
   import { X, Clipboard, Plus, Check } from '@lucide/svelte';
 
   const { data } = $props();
@@ -133,8 +133,10 @@
         <a
           href={`https://${data.user.subdomain}.devicegalaxy.me`}
           target="_blank"
-          class="font-bold text-blue-500 hover:underline">{data.user.subdomain}.devicegalaxy.me</a
-        > is your current subdomain.
+          class="font-bold text-blue-500 hover:underline"
+        >
+          {data.user.subdomain}.devicegalaxy.me
+        </a> is your current subdomain.
       </p>
     {/if}
 
@@ -167,7 +169,7 @@
           <li class="flex w-full items-center justify-between gap-2">
             <div>
               <a
-                href={resolve(`/share/${share.id}`)}
+                href={resolve(`share/${share.id}`)}
                 class="text-xl font-semibold text-wrap text-blue-500 hover:underline"
                 target="_blank"
               >
@@ -206,7 +208,7 @@
             <div>
               <h3 class="text-xl font-semibold" translate="no">{share.deviceName}</h3>
               <a
-                href={resolve(`/share/${share.shareId}`)}
+                href={resolve(`share/${share.shareId}`)}
                 class="text-wrap text-blue-500 hover:underline"
                 target="_blank"
               >
@@ -250,8 +252,10 @@
         <button
           onclick={() => (revokePopupOpen = false)}
           class="cursor-pointer text-zinc-400 transition-colors hover:text-zinc-600 dark:text-zinc-100 dark:hover:text-zinc-400"
-          aria-label="Close"><X /></button
+          aria-label="Close"
         >
+          <X />
+        </button>
       </div>
 
       <div class="flex flex-col gap-4 p-6">

@@ -1,7 +1,7 @@
 <script lang="ts">
   import { goto } from '$app/navigation';
   import { resolve } from '$app/paths';
-  import { authClient } from '$lib/client';
+  import { authClient } from '#lib/client.ts';
 
   let totpInput = $state('');
 
@@ -23,7 +23,7 @@
         return;
       }
 
-      await goto(resolve('/dash'));
+      await goto(resolve('dash'));
     } catch (err) {
       error = 'An unexpected error occurred. Please try again.';
     } finally {

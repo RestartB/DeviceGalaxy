@@ -4,11 +4,11 @@ import { existsSync } from 'fs';
 import { readFile } from 'fs/promises';
 import { join } from 'path';
 
-import { db } from '$lib/server/db';
+import { db } from '#lib/server/db/index.ts';
 import { eq, and } from 'drizzle-orm';
-import { userDevices, shares } from '$lib/server/db/schema';
+import { userDevices, shares } from '#lib/server/db/schema.ts';
 
-import { env } from '$env/dynamic/private';
+import { DATA_PATH } from '$app/env/private';
 
 export async function GET({ locals, url, params }) {
   // Get share ID
@@ -68,7 +68,7 @@ export async function GET({ locals, url, params }) {
   }
 
   // src/routes/api/image/device/[deviceid]/[imageid]/+server.ts
-  const imagePath = join(env.DATA_PATH, 'device', deviceId, imageId + '.webp');
+  const imagePath = join(DATA_PATH, 'device', deviceId, imageId + '.webp');
   if (!existsSync(imagePath)) {
     return json({ error: 'Image not found' }, { status: 404 });
   }

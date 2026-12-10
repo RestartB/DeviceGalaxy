@@ -4,18 +4,18 @@
   import { filesProxy, superForm } from 'sveltekit-superforms';
   import type { SuperValidated, Infer } from 'sveltekit-superforms';
   import { zod4Client } from 'sveltekit-superforms/adapters';
-  import { newDeviceSchema } from '$lib/schema/newDevice';
-  import { newTagSchema } from '$lib/schema/newTag';
+  import { newDeviceSchema } from '#lib/schema/newDevice.ts';
+  import { newTagSchema } from '#lib/schema/newTag.ts';
 
   import type { InferSelectModel } from 'drizzle-orm';
-  import type { cpus, gpus, memory, storage, os, brands, tags } from '$lib/server/db/schema';
+  import type { cpus, gpus, memory, storage, os, brands, tags } from '#lib/server/db/schema.ts';
 
   import { toast } from 'svelte-sonner';
   import { X, Plus, Trash } from '@lucide/svelte';
 
   import Field from './Field.svelte';
-  import Submit from '$lib/components/forms/Submit.svelte';
-  import NewTagForm from '$lib/components/forms/add_tag/Form.svelte';
+  import Submit from '#lib/components/forms/Submit.svelte';
+  import NewTagForm from '#lib/components/forms/add_tag/Form.svelte';
 
   import { env } from '$env/dynamic/public';
 
@@ -143,8 +143,10 @@
         <button
           onclick={() => (createPopupOpen = false)}
           class="cursor-pointer text-zinc-400 transition-colors hover:text-zinc-600 dark:text-zinc-100 dark:hover:text-zinc-400"
-          aria-label="Close"><X /></button
+          aria-label="Close"
         >
+          <X />
+        </button>
       </div>
 
       <form

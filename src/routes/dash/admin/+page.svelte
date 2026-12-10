@@ -3,7 +3,7 @@
   import { toast } from 'svelte-sonner';
   import { enhance } from '$app/forms';
 
-  import { authClient } from '$lib/client';
+  import { authClient } from '#lib/client.ts';
   import type { UserWithRole } from 'better-auth/plugins';
 
   import { X } from '@lucide/svelte';
@@ -66,8 +66,10 @@
         <button
           onclick={() => (resetPasswordPopup = false)}
           class="cursor-pointer text-zinc-400 transition-colors hover:text-zinc-600 dark:text-zinc-100 dark:hover:text-zinc-400"
-          aria-label="Close"><X /></button
+          aria-label="Close"
         >
+          <X />
+        </button>
       </div>
       <div class="flex flex-col gap-4 p-6">
         <label for="userId" class="text-sm font-medium">User ID</label>
@@ -93,8 +95,10 @@
           type="submit"
           class="w-full cursor-pointer rounded-md bg-green-500 px-4 py-2 font-bold text-white transition-colors hover:bg-green-600 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-green-500"
           disabled={userId === '' || newPassword === ''}
-          onclick={changePassword}>Change Password</button
+          onclick={changePassword}
         >
+          Change Password
+        </button>
       </div>
     </div>
   </div>

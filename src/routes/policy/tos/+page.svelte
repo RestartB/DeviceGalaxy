@@ -15,10 +15,10 @@
 
     <p>
       This document contains the terms of service that you agree to when using DeviceGalaxy. This
-      document is an agreement between you (the user) and DeviceGalaxy (Restart). <strong
-        >Please note that this Terms of Use policy only applies to the official main DeviceGalaxy
-        instance. When using other DeviceGalaxy instances, please refer to their own policies.</strong
-      >
+      document is an agreement between you (the user) and DeviceGalaxy (Restart). <strong>
+        Please note that this Terms of Use policy only applies to the official main DeviceGalaxy
+        instance. When using other DeviceGalaxy instances, please refer to their own policies.
+      </strong>
     </p>
 
     <div class="flex flex-col gap-2.5" id="terms">
@@ -30,10 +30,15 @@
           You must not host illegal content on DeviceGalaxy. Abide by laws inside your country of
           residence, the countries that you are sharing with, the EU and the United Kingdom.
         </li>
+
         <li>You must not host content that violates the rights of others.</li>
+
         <li>You must not host content that is hateful, abusive, or harassing.</li>
+
         <li>You must not use DeviceGalaxy to scam or send spam to others.</li>
+
         <li>You must not attempt to overload or attack DeviceGalaxy.</li>
+
         <li>
           You should not attempt to interact with DeviceGalaxy API endpoints directly. DeviceGalaxy
           API endpoints are designed for internal usage only.
@@ -41,9 +46,9 @@
       </ul>
 
       <p>
-        If any of these rules are violated, <span class="font-bold"
-          >your access to DeviceGalaxy may be terminated.</span
-        >
+        If any of these rules are violated, <span class="font-bold">
+          your access to DeviceGalaxy may be terminated.
+        </span>
         Please see the <a href="#service-termination">service termination section</a> below for more info.
         Please note that I may also take action that is deemed necessary to protect DeviceGalaxy, its
         users and other people, even if it is not explicitly mentioned as a rule above.
@@ -52,6 +57,7 @@
 
     <div class="flex flex-col gap-2.5" id="licence">
       <h2 class="text-xl font-semibold">Licence</h2>
+
       <p>By using DeviceGalaxy, you also agree to the GNU Affero General Public License.</p>
 
       <p>
@@ -67,8 +73,10 @@
       <p>
         For more information, please see the <a
           href="https://github.com/RestartB/DeviceGalaxy/blob/master/LICENSE"
-          target="_blank">licence file</a
-        > on the GitHub repository for more information.
+          target="_blank"
+        >
+          licence file
+        </a> on the GitHub repository for more information.
       </p>
     </div>
 
@@ -123,9 +131,9 @@
     <div class="flex flex-col gap-2.5" id="contact">
       <h2 class="text-xl font-semibold">Contact Us</h2>
       <p>
-        If you wish to contact me, please join the <a href={resolve('/server')} target="_blank"
-          >support Discord server</a
-        >, then create a ticket. I will attempt to get back to you ASAP regarding your concern.
+        If you wish to contact me, please join the
+        <a href={resolve('server')} target="_blank">support Discord server</a>, then create a
+        ticket. I will attempt to get back to you ASAP regarding your concern.
       </p>
     </div>
   </div>

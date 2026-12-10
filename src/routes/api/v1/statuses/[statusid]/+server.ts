@@ -1,7 +1,7 @@
 import { json } from '@sveltejs/kit';
-import { db } from '$lib/server/db';
+import { db } from '#lib/server/db/index.ts';
 import { eq, and } from 'drizzle-orm';
-import { userDevices, shares, user } from '$lib/server/db/schema';
+import { userDevices, shares, user } from '#lib/server/db/schema.ts';
 
 export async function GET(event) {
   // Get status ID

@@ -1,16 +1,16 @@
 import { error, json } from '@sveltejs/kit';
-import { db } from '$lib/server/db';
+import { db } from '#lib/server/db/index.ts';
 import { eq, and } from 'drizzle-orm';
-import { userDevices, cpus, gpus, memory, storage, os, brands } from '$lib/server/db/schema';
+import { userDevices, cpus, gpus, memory, storage, os, brands } from '#lib/server/db/schema.ts';
 
-import deleteOrphans from '$lib/deleteOrphans';
+import deleteOrphans from '#lib/deleteOrphans.ts';
 
 import { existsSync } from 'fs';
 import { rm } from 'fs/promises';
 import { join } from 'path';
 
-import { env } from '$env/dynamic/private';
-import { deviceActionLimiter } from '$lib/server/limiters/passwordReset';
+import { DATA_PATH } from '$app/env/private';
+import { deviceActionLimiter } from '#lib/server/limiters/passwordReset.ts';
 
 export async function DELETE(event) {
   // Check if the user is authenticated
@@ -72,7 +72,7 @@ export async function DELETE(event) {
       }
 
       // Delete device's image folder
-      const deviceImagePath = join(env.DATA_PATH, 'device', deviceId.toString());
+      const deviceImagePath = join(DATA_PATH, 'device', deviceId.toString());
       if (existsSync(deviceImagePath)) {
         await rm(deviceImagePath, { recursive: true });
       }

@@ -1,7 +1,7 @@
 import type { LayoutServerLoad } from './$types';
 
-import { db } from '$lib/server/db';
-import { userDevices, tags } from '$lib/server/db/schema';
+import { db } from '#lib/server/db/index.ts';
+import { userDevices, tags } from '#lib/server/db/schema.ts';
 import { eq, count } from 'drizzle-orm';
 
 export const load: LayoutServerLoad = async (event) => {

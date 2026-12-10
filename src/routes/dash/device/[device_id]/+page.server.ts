@@ -1,7 +1,16 @@
 import { error } from '@sveltejs/kit';
 import type { PageServerLoad } from './$types';
-import { db } from '$lib/server/db';
-import { userDevices, cpus, gpus, memory, storage, os, brands, tags } from '$lib/server/db/schema';
+import { db } from '#lib/server/db/index.ts';
+import {
+  userDevices,
+  cpus,
+  gpus,
+  memory,
+  storage,
+  os,
+  brands,
+  tags
+} from '#lib/server/db/schema.ts';
 import { eq, and } from 'drizzle-orm';
 
 export const load: PageServerLoad = async ({ locals, params }) => {

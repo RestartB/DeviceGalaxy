@@ -1,10 +1,10 @@
 import { error, redirect } from '@sveltejs/kit';
-import { auth } from '$lib/server/auth';
+import { auth } from '#lib/server/auth.ts';
 
 import { fail } from 'sveltekit-superforms';
 import { superValidate, setError } from 'sveltekit-superforms/server';
 import { zod4 } from 'sveltekit-superforms/adapters';
-import { deleteAccountSchema } from '$lib/schema/deleteAccount';
+import { deleteAccountSchema } from '#lib/schema/deleteAccount.ts';
 
 export const load = async () => {
   const deleteAccountForm = await superValidate(zod4(deleteAccountSchema));

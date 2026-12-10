@@ -1,18 +1,18 @@
 import { redirect, error } from '@sveltejs/kit';
-import type { Handle } from '@sveltejs/kit';
+import type { Handle } from '@sveltejs/kit/hooks';
 
-import { auth } from '$lib/server/auth';
-import { initializeDatabase } from '$lib/server/db';
+import { auth } from '#lib/server/auth.ts';
+import { initializeDatabase } from '#lib/server/db/index.ts';
 import { svelteKitHandler } from 'better-auth/svelte-kit';
-import { building } from '$app/environment';
+import { building } from '$app/env';
 
-import { passwordResetLimiter } from '$lib/server/limiters/passwordReset';
-import { env } from '$env/dynamic/public';
+import { passwordResetLimiter } from '#lib/server/limiters/passwordReset.ts';
+import { PUBLIC_BASE_DOMAIN } from '$app/env/public';
 
 initializeDatabase();
 
 export const handle: Handle = async ({ event, resolve }) => {
-  const baseDomain = env.PUBLIC_BASE_DOMAIN || 'devicegalaxy.me';
+  const baseDomain = PUBLIC_BASE_DOMAIN || 'devicegalaxy.me';
   const hostname = event.url.hostname;
 
   if (

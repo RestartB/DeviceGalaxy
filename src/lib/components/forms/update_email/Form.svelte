@@ -5,7 +5,7 @@
   import { zod4Client } from 'sveltekit-superforms/adapters';
   import { superForm } from 'sveltekit-superforms/client';
   import type { SuperValidated, Infer } from 'sveltekit-superforms';
-  import { updateEmailSchema } from '$lib/schema/updateEmail';
+  import { updateEmailSchema } from '#lib/schema/updateEmail.ts';
 
   import { Pencil, X } from '@lucide/svelte';
 
@@ -62,8 +62,10 @@
         <button
           onclick={() => (emailPopupOpen = false)}
           class="cursor-pointer text-zinc-400 transition-colors hover:text-zinc-600 dark:text-zinc-100 dark:hover:text-zinc-400"
-          aria-label="Close"><X /></button
+          aria-label="Close"
         >
+          <X />
+        </button>
       </div>
       <form action="?/updateEmail" method="POST" use:enhance>
         <div class="flex flex-col gap-4 p-6">
@@ -93,8 +95,9 @@
             type="submit"
             class="w-full cursor-pointer rounded-md bg-green-500 px-4 py-2 font-bold text-white transition-colors hover:bg-green-600 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-green-500"
             disabled={$form.email === user?.email || $allErrors.length > 0}
-            >Change Email Address</button
           >
+            Change Email Address
+          </button>
         </div>
       </form>
     </div>

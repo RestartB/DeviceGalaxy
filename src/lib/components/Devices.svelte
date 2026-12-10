@@ -11,7 +11,7 @@
     storage,
     os,
     brands
-  } from '$lib/server/db/schema';
+  } from '#lib/server/db/schema.ts';
 
   import { toast } from 'svelte-sonner';
   import {
@@ -24,15 +24,15 @@
     LoaderCircle,
     X
   } from '@lucide/svelte';
-  import Avatar from '$lib/components/Avatar.svelte';
+  import Avatar from '#lib/components/Avatar.svelte';
 
-  import DeviceCard from '$lib/components/DeviceCard.svelte';
-  import FilterPill from '$lib/components/FilterPill.svelte';
-  import TagFilterPill from '$lib/components/TagFilterPill.svelte';
+  import DeviceCard from '#lib/components/DeviceCard.svelte';
+  import FilterPill from '#lib/components/FilterPill.svelte';
+  import TagFilterPill from '#lib/components/TagFilterPill.svelte';
 
-  import AddDeviceForm from '$lib/components/forms/add_device/Form.svelte';
-  import EditDeviceForm from '$lib/components/forms/edit_device/Form.svelte';
-  import type { AttributeLists } from '$lib/components/forms/add_device/Form.svelte';
+  import AddDeviceForm from '#lib/components/forms/add_device/Form.svelte';
+  import EditDeviceForm from '#lib/components/forms/edit_device/Form.svelte';
+  import type { AttributeLists } from '#lib/components/forms/add_device/Form.svelte';
 
   type Device = InferSelectModel<typeof userDevices>;
   type CPU = InferSelectModel<typeof cpus>;
@@ -528,15 +528,19 @@
           onclick={previousPage}
           class="cursor-pointer rounded-full border-2 border-zinc-400 bg-zinc-100 p-2 disabled:cursor-not-allowed disabled:opacity-40 dark:bg-zinc-800"
           aria-label="Previous Page"
-          disabled={currentPage <= 1}><MoveLeft size="20" /></button
+          disabled={currentPage <= 1}
         >
+          <MoveLeft size="20" />
+        </button>
         <span>Page {currentPage} of {maxPages}</span>
         <button
           onclick={nextPage}
           class="cursor-pointer rounded-full border-2 border-zinc-400 bg-zinc-100 p-2 disabled:cursor-not-allowed disabled:opacity-40 dark:bg-zinc-800"
           aria-label="Next Page"
-          disabled={currentPage >= maxPages}><MoveRight size="20" /></button
+          disabled={currentPage >= maxPages}
         >
+          <MoveRight size="20" />
+        </button>
       </div>
     {/if}
   {/if}

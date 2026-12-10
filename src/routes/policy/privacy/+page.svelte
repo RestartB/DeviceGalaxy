@@ -15,10 +15,10 @@
 
     <p>
       This document explains how DeviceGalaxy treats your data. This document is an agreement
-      between you (the user) and DeviceGalaxy (Restart). <strong
-        >Please note that this Privacy Policy only applies to the main instance. For other
-        instances, please refer to their respective policies.</strong
-      >
+      between you (the user) and DeviceGalaxy (Restart). <strong>
+        Please note that this Privacy Policy only applies to the main instance. For other instances,
+        please refer to their respective policies.
+      </strong>
     </p>
 
     <section class="flex flex-col gap-2.5" id="data">
@@ -65,10 +65,10 @@
         When you upload an image to a device on DeviceGalaxy, you will be the only one that can
         access it, unless you share the device or your account. DeviceGalaxy will also strip all
         EXIF data from all uploaded images automatically, including location information, to ensure
-        that you stay private. This protection can not be disabled. <strong
-          >Please note that profile pictures are public and can be accessed by anyone, including
-          users without an account.</strong
-        >
+        that you stay private. This protection can not be disabled. <strong>
+          Please note that profile pictures are public and can be accessed by anyone, including
+          users without an account.
+        </strong>
       </p>
     </section>
 
@@ -93,8 +93,9 @@
         to flag illegal CSAM content that may be uploaded to DeviceGalaxy. For more information,
         please go to the official <a
           href="https://developers.cloudflare.com/cache/reference/csam-scanning/"
-          >Cloudflare documentation page.</a
         >
+          Cloudflare documentation page.
+        </a>
       </p>
     </section>
 
@@ -133,18 +134,20 @@
 
       <p>
         More data may be collected by Cloudflare. For more information, please go to the official <a
-          href="https://www.cloudflare.com/en-gb/web-analytics/">Cloudflare Analytics page.</a
+          href="https://www.cloudflare.com/en-gb/web-analytics/"
         >
+          Cloudflare Analytics page.
+        </a>
       </p>
     </section>
 
     <section class="flex flex-col gap-2.5" id="font">
       <h2 class="text-xl font-semibold">Font</h2>
       <p>
-        Please note that DeviceGalaxy uses the <a href="https://fonts.google.com/specimen/Figtree"
-          >Figtree</a
-        > font. Cloudflare Fonts is used for this, which uses Cloudflare to serve the fonts instead of
-        Google. This helps to improve performance and privacy.
+        Please note that DeviceGalaxy uses the <a href="https://fonts.google.com/specimen/Figtree">
+          Figtree
+        </a> font. Cloudflare Fonts is used for this, which uses Cloudflare to serve the fonts instead
+        of Google. This helps to improve performance and privacy.
       </p>
     </section>
 
@@ -159,10 +162,9 @@
     <div class="flex flex-col gap-2.5" id="contact">
       <h2 class="text-xl font-semibold">Contact</h2>
       <p>
-        If you wish to contact me regarding this policy, please join the <a
-          href={resolve('/server')}
-          target="_blank">support Discord server</a
-        >, then create a ticket. I will attempt to get back to you ASAP regarding your concern.
+        If you wish to contact me regarding this policy, please join the
+        <a href={resolve('server')} target="_blank">support Discord server</a>, then create a
+        ticket. I will attempt to get back to you ASAP regarding your concern.
       </p>
     </div>
   </div>

@@ -2,14 +2,14 @@ import { error } from '@sveltejs/kit';
 
 import { superValidate, message, fail } from 'sveltekit-superforms';
 import { zod4 } from 'sveltekit-superforms/adapters';
-import { newTagSchema } from '$lib/schema/newTag';
+import { newTagSchema } from '#lib/schema/newTag.ts';
 
-import { db } from '$lib/server/db';
+import { db } from '#lib/server/db/index.ts';
 import { eq, and, count } from 'drizzle-orm';
-import { tags } from '$lib/server/db/schema';
+import { tags } from '#lib/server/db/schema.ts';
 
-import { env } from '$env/dynamic/private';
-import { tagActionLimiter } from '$lib/server/limiters/passwordReset';
+import { TAG_LIMIT } from '$app/env/private';
+import { tagActionLimiter } from '#lib/server/limiters/passwordReset.ts';
 
 // thank you https://stackoverflow.com/a/41491220
 function colorIsDarkSimple(bgColor: string) {
@@ -53,8 +53,8 @@ export const actions = {
       .where(eq(tags.userId, event.locals.user.id))
       .get();
 
-    if (tagCount && tagCount.count >= parseInt(env.TAG_LIMIT)) {
-      return error(403, `Tag limit reached. You can only have up to ${env.TAG_LIMIT} tags.`);
+    if (tagCount && tagCount.count >= parseInt(TAG_LIMIT)) {
+      return error(403, `Tag limit reached. You can only have up to ${TAG_LIMIT} tags.`);
     }
 
     try {

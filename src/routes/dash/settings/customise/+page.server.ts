@@ -1,22 +1,22 @@
 import { error } from '@sveltejs/kit';
-import { auth } from '$lib/server/auth';
+import { auth } from '#lib/server/auth.ts';
 
 import sharp from 'sharp';
 import { writeFile, mkdir } from 'fs/promises';
 import { join } from 'path';
 
-import { env } from '$env/dynamic/private';
+import { DATA_PATH } from '$app/env/private';
 
 import { message, fail } from 'sveltekit-superforms';
 import { superValidate } from 'sveltekit-superforms/server';
 import { zod4 } from 'sveltekit-superforms/adapters';
 
-import { editDescriptionSchema } from '$lib/schema/editDescription';
-import { profilePictureSchema } from '$lib/schema/profilePicture';
-import { backgroundSchema } from '$lib/schema/background';
+import { editDescriptionSchema } from '#lib/schema/editDescription.ts';
+import { profilePictureSchema } from '#lib/schema/profilePicture.ts';
+import { backgroundSchema } from '#lib/schema/background.ts';
 
-import { db } from '$lib/server/db';
-import { user } from '$lib/server/db/schema';
+import { db } from '#lib/server/db/index.ts';
+import { user } from '#lib/server/db/schema.ts';
 import { eq } from 'drizzle-orm';
 
 export const load = async () => {
@@ -62,9 +62,7 @@ export const actions = {
 
     // Create PFP folder if it doesn't exist
     try {
-      await mkdir(join(env.DATA_PATH, 'pfp'), {
-        recursive: true
-      });
+      await mkdir(join(DATA_PATH, 'pfp'), { recursive: true });
     } catch (err) {
       console.error('Error creating PFP directory:', err);
       return error(500, 'Internal Server Error');
@@ -89,7 +87,7 @@ export const actions = {
       .toBuffer();
 
     // Save processed image
-    await writeFile(join(env.DATA_PATH, 'pfp', locals.user.id + '.webp'), processedBuffer);
+    await writeFile(join(DATA_PATH, 'pfp', locals.user.id + '.webp'), processedBuffer);
 
     // Update user profile picture URL
     await db
@@ -115,9 +113,7 @@ export const actions = {
     if (form.data.image) {
       // Create PFP folder if it doesn't exist
       try {
-        await mkdir(join(env.DATA_PATH, 'bg'), {
-          recursive: true
-        });
+        await mkdir(join(DATA_PATH, 'bg'), { recursive: true });
       } catch (err) {
         console.error('Error creating background directory:', err);
         return error(500, 'Internal Server Error');
@@ -136,7 +132,7 @@ export const actions = {
         .toBuffer();
 
       // Save processed image
-      await writeFile(join(env.DATA_PATH, 'bg', locals.user.id + '.webp'), processedBuffer);
+      await writeFile(join(DATA_PATH, 'bg', locals.user.id + '.webp'), processedBuffer);
     }
 
     // Enable background

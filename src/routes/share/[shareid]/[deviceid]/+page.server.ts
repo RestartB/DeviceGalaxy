@@ -1,5 +1,5 @@
 import { eq, and } from 'drizzle-orm';
-import { db } from '$lib/server/db';
+import { db } from '#lib/server/db/index.ts';
 import {
   userDevices,
   cpus,
@@ -11,7 +11,7 @@ import {
   tags,
   shares,
   user
-} from '$lib/server/db/schema';
+} from '#lib/server/db/schema.ts';
 import { error } from '@sveltejs/kit';
 
 export const load = async (event) => {

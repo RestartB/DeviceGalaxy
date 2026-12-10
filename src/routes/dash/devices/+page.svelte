@@ -1,6 +1,6 @@
 <script lang="ts">
   let { data } = $props();
-  import Devices from '$lib/components/Devices.svelte';
+  import Devices from '#lib/components/Devices.svelte';
 </script>
 
 <svelte:head>

@@ -4,12 +4,12 @@
 
   import { superForm } from 'sveltekit-superforms';
   import { zod4Client } from 'sveltekit-superforms/adapters';
-  import { enterEmailSchema } from '$lib/schema/resetPassword';
+  import { enterEmailSchema } from '#lib/schema/resetPassword.ts';
 
   import { RefreshCw, Send } from '@lucide/svelte';
   import { toast } from 'svelte-sonner';
 
-  import { env } from '$env/dynamic/public';
+  import { PUBLIC_TURNSTILE_ENABLED, PUBLIC_TURNSTILE_SITE_KEY } from '$app/env/public';
 
   const { data } = $props();
   let reset = $state<() => void>();
@@ -73,9 +73,9 @@
       {#if $errors.email}<span class="text-red-600">{$errors.email}</span>{/if}
     </div>
 
-    {#if env.PUBLIC_TURNSTILE_ENABLED.toLowerCase() === 'true'}
+    {#if PUBLIC_TURNSTILE_ENABLED.toLowerCase() === 'true'}
       <Turnstile
-        siteKey={env.PUBLIC_TURNSTILE_SITE_KEY}
+        siteKey={PUBLIC_TURNSTILE_SITE_KEY}
         bind:reset
         on:callback={(event) => {
           // Required when using client side validation
@@ -84,11 +84,11 @@
       />
     {/if}
 
-    {#if $errors['cf-turnstile-response']}<span class="text-red-600"
-        >{$errors['cf-turnstile-response']}</span
-      >{/if}
+    {#if $errors['cf-turnstile-response']}<span class="text-red-600">
+        {$errors['cf-turnstile-response']}
+      </span>{/if}
 
-    <a href={resolve('/dash/auth/login')} class="text-blue-600 hover:underline dark:text-blue-400">
+    <a href={resolve('dash/auth/login')} class="text-blue-600 hover:underline dark:text-blue-400">
       Remembered your password? Log in
     </a>
 

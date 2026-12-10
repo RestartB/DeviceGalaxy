@@ -4,11 +4,11 @@
   import { superForm } from 'sveltekit-superforms';
   import type { SuperValidated, Infer } from 'sveltekit-superforms';
   import { zod4Client } from 'sveltekit-superforms/adapters';
-  import { newTagSchema } from '$lib/schema/newTag';
+  import { newTagSchema } from '#lib/schema/newTag.ts';
 
   import { toast } from 'svelte-sonner';
   import { X } from '@lucide/svelte';
-  import Submit from '$lib/components/forms/Submit.svelte';
+  import Submit from '#lib/components/forms/Submit.svelte';
 
   type schemaType = typeof newTagSchema;
 
@@ -90,8 +90,10 @@
         <button
           onclick={() => (createPopupOpen = false)}
           class="cursor-pointer text-zinc-400 transition-colors hover:text-zinc-600 dark:text-zinc-100 dark:hover:text-zinc-400"
-          aria-label="Close"><X /></button
+          aria-label="Close"
         >
+          <X />
+        </button>
       </div>
 
       <form method="POST" class="flex flex-col" action="/dash/tags?/newTag" use:enhance>

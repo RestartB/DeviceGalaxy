@@ -1,9 +1,9 @@
 <script lang="ts">
-  import EditDescriptionForm from '$lib/components/forms/edit_description/Form.svelte';
-  import UpdatePFPForm from '$lib/components/forms/update_pfp/Form.svelte';
-  import UpdateBackgroundForm from '$lib/components/forms/update_background/Form.svelte';
+  import EditDescriptionForm from '#lib/components/forms/edit_description/Form.svelte';
+  import UpdatePFPForm from '#lib/components/forms/update_pfp/Form.svelte';
+  import UpdateBackgroundForm from '#lib/components/forms/update_background/Form.svelte';
 
-  import Avatar from '$lib/components/Avatar.svelte';
+  import Avatar from '#lib/components/Avatar.svelte';
 
   // Get session from props
   const { data } = $props();

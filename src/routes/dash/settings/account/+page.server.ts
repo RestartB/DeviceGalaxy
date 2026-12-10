@@ -1,12 +1,12 @@
 import { error } from '@sveltejs/kit';
-import { auth } from '$lib/server/auth';
+import { auth } from '#lib/server/auth.ts';
 
 import { message, fail } from 'sveltekit-superforms';
 import { superValidate } from 'sveltekit-superforms/server';
 import { zod4 } from 'sveltekit-superforms/adapters';
 
-import { updateNameSchema } from '$lib/schema/updateName';
-import { updateEmailSchema } from '$lib/schema/updateEmail';
+import { updateNameSchema } from '#lib/schema/updateName.ts';
+import { updateEmailSchema } from '#lib/schema/updateEmail.ts';
 
 export const load = async () => {
   const updateNameForm = await superValidate(zod4(updateNameSchema));

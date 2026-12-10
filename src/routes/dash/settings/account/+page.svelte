@@ -1,6 +1,6 @@
 <script lang="ts">
-  import UpdateNameForm from '$lib/components/forms/update_name/Form.svelte';
-  import UpdateEmailForm from '$lib/components/forms/update_email/Form.svelte';
+  import UpdateNameForm from '#lib/components/forms/update_name/Form.svelte';
+  import UpdateEmailForm from '#lib/components/forms/update_email/Form.svelte';
 
   // Get session from props
   const { data } = $props();

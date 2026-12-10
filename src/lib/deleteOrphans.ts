@@ -1,6 +1,6 @@
 import { and, eq } from 'drizzle-orm';
-import { db } from '$lib/server/db';
-import { userDevices, cpus, gpus, memory, storage, os, brands } from '$lib/server/db/schema';
+import { db } from '#lib/server/db/index.ts';
+import { userDevices, cpus, gpus, memory, storage, os, brands } from '#lib/server/db/schema.ts';
 
 type TableWithUserField =
   typeof cpus | typeof gpus | typeof memory | typeof storage | typeof os | typeof brands;

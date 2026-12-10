@@ -2,7 +2,7 @@
   import { superForm } from 'sveltekit-superforms';
   import type { SuperValidated, Infer } from 'sveltekit-superforms';
   import { zod4Client } from 'sveltekit-superforms/adapters';
-  import { editDescriptionSchema } from '$lib/schema/editDescription';
+  import { editDescriptionSchema } from '#lib/schema/editDescription.ts';
 
   import { toast } from 'svelte-sonner';
   import { Save, RefreshCw } from '@lucide/svelte';

@@ -26,8 +26,10 @@
         <button
           onclick={() => (popupOpen = false)}
           class="cursor-pointer text-zinc-400 transition-colors hover:text-zinc-600 dark:text-zinc-100 dark:hover:text-zinc-400"
-          aria-label="Close"><X /></button
+          aria-label="Close"
         >
+          <X />
+        </button>
       </div>
 
       <div class="flex w-full flex-wrap items-center justify-center gap-2 overflow-y-auto p-6">

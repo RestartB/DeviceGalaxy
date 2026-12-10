@@ -5,10 +5,10 @@
   import Fuse from 'fuse.js';
 
   import type { InferSelectModel } from 'drizzle-orm';
-  import type { tags } from '$lib/server/db/schema';
+  import type { tags } from '#lib/server/db/schema.ts';
 
-  import CreateTagForm from '$lib/components/forms/add_tag/Form.svelte';
-  import EditTagForm from '$lib/components/forms/edit_tag/Form.svelte';
+  import CreateTagForm from '#lib/components/forms/add_tag/Form.svelte';
+  import EditTagForm from '#lib/components/forms/edit_tag/Form.svelte';
   import { Plus, RefreshCw, X, Eye, Pencil, Trash } from '@lucide/svelte';
   import { toast } from 'svelte-sonner';
 
@@ -104,6 +104,7 @@
 </svelte:head>
 
 <CreateTagForm sourceForm={data.newTagForm} bind:createPopupOpen refreshAll={getTags} />
+
 <EditTagForm sourceForm={data.editTagForm} bind:editPopupOpen tag={toEdit} refreshAll={getTags} />
 
 {#if deletePopupOpen && toDelete}
@@ -124,8 +125,10 @@
         <button
           onclick={() => (deletePopupOpen = false)}
           class="cursor-pointer text-zinc-400 transition-colors hover:text-zinc-600 dark:text-zinc-100 dark:hover:text-zinc-400"
-          aria-label="Close"><X /></button
+          aria-label="Close"
         >
+          <X />
+        </button>
       </div>
 
       <div class="flex flex-col items-center justify-center gap-4 p-6">
@@ -145,8 +148,10 @@
           onclick={async () => {
             if (!toDelete) return;
             await deleteTag(toDelete);
-          }}>Delete Tag</button
+          }}
         >
+          Delete Tag
+        </button>
       </div>
     </div>
   </div>
@@ -209,9 +214,11 @@
             style="background-color: {tag.tagColour}; color: {tag.tagTextColour};"
           >
             <p>{tag.tagName}</p>
-            <a href={resolve(`/dash/devices?tags=${tag.id}`)} class="cursor-pointer">
+
+            <a href={resolve(`dash/devices?tags=${tag.id}`)} class="cursor-pointer">
               <Eye size="20" />
             </a>
+
             <button
               class="cursor-pointer"
               title="Edit Tag"

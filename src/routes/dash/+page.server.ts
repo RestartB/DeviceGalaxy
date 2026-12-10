@@ -1,13 +1,22 @@
 import type { PageServerLoad } from './$types';
 
-import { db } from '$lib/server/db';
-import { userDevices, cpus, gpus, memory, storage, os, brands, tags } from '$lib/server/db/schema';
+import { db } from '#lib/server/db/index.ts';
+import {
+  userDevices,
+  cpus,
+  gpus,
+  memory,
+  storage,
+  os,
+  brands,
+  tags
+} from '#lib/server/db/schema.ts';
 import { eq, count, desc } from 'drizzle-orm';
 
 import { superValidate } from 'sveltekit-superforms';
 import { zod4 } from 'sveltekit-superforms/adapters';
-import { newDeviceSchema } from '$lib/schema/newDevice';
-import { newTagSchema } from '$lib/schema/newTag';
+import { newDeviceSchema } from '#lib/schema/newDevice.ts';
+import { newTagSchema } from '#lib/schema/newTag.ts';
 
 export const load: PageServerLoad = async ({ parent }) => {
   const { session, user } = await parent();

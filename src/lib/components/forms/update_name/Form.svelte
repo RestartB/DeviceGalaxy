@@ -4,7 +4,7 @@
   import { zod4Client } from 'sveltekit-superforms/adapters';
   import { superForm } from 'sveltekit-superforms/client';
   import type { SuperValidated, Infer } from 'sveltekit-superforms';
-  import { updateNameSchema } from '$lib/schema/updateName';
+  import { updateNameSchema } from '#lib/schema/updateName.ts';
 
   import { Save, RefreshCw } from '@lucide/svelte';
 

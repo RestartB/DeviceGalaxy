@@ -15,17 +15,15 @@ import { eq } from 'drizzle-orm';
 
 import { sendPasswordResetEmail } from './emails';
 
-import { env } from '$env/dynamic/private';
+import { BETTER_AUTH_SECRET, BETTER_AUTH_URL, ADDRESS_HEADER, DATA_PATH } from '$app/env/private';
 
 export const auth = betterAuth({
   appName: 'DeviceGalaxy',
-  secret: env.BETTER_AUTH_SECRET,
-  baseURL: env.BETTER_AUTH_URL,
+  secret: BETTER_AUTH_SECRET,
+  baseURL: BETTER_AUTH_URL,
 
   advanced: {
-    ipAddress: {
-      ipAddressHeaders: env.ADDRESS_HEADER ? [env.ADDRESS_HEADER] : []
-    }
+    ipAddress: { ipAddressHeaders: ADDRESS_HEADER ? [ADDRESS_HEADER] : [] }
   },
 
   database: drizzleAdapter(db, {
@@ -111,8 +109,8 @@ export const auth = betterAuth({
             const imageName = user.image.split('/').pop();
             const safeImageName = imageName ? imageName.split('?')[0] : '';
 
-            if (existsSync(join(env.DATA_PATH, 'pfp', safeImageName + '.webp'))) {
-              await unlink(join(env.DATA_PATH, 'pfp', safeImageName + '.webp'));
+            if (existsSync(join(DATA_PATH, 'pfp', safeImageName + '.webp'))) {
+              await unlink(join(DATA_PATH, 'pfp', safeImageName + '.webp'));
             }
 
             // Find all of user's devices and delete any images
@@ -122,8 +120,8 @@ export const auth = betterAuth({
               .where(eq(userDevices.userId, user.id));
 
             for (const device of devices) {
-              if (existsSync(join(env.DATA_PATH, 'device', device.id.toString()))) {
-                await rm(join(env.DATA_PATH, 'device', device.id.toString()), {
+              if (existsSync(join(DATA_PATH, 'device', device.id.toString()))) {
+                await rm(join(DATA_PATH, 'device', device.id.toString()), {
                   recursive: true,
                   force: true
                 });

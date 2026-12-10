@@ -1,7 +1,7 @@
 import { json } from '@sveltejs/kit';
-import { db } from '$lib/server/db';
+import { db } from '#lib/server/db/index.ts';
 import { eq } from 'drizzle-orm';
-import { cpus, gpus, memory, storage, os, brands, shares } from '$lib/server/db/schema';
+import { cpus, gpus, memory, storage, os, brands, shares } from '#lib/server/db/schema.ts';
 
 export async function GET({ locals, url }) {
   const shareId = url.searchParams.get('share');

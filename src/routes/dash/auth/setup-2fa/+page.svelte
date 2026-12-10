@@ -1,7 +1,7 @@
 <script lang="ts">
   import { goto } from '$app/navigation';
   import { resolve } from '$app/paths';
-  import { authClient } from '$lib/client';
+  import { authClient } from '#lib/client.ts';
   import { QRCode } from '@castlenine/svelte-qrcode';
 
   let password = $state('');
@@ -58,7 +58,7 @@
         return;
       }
 
-      goto(resolve('/dash'), { invalidateAll: true, replaceState: true, state: {} });
+      goto(resolve('dash'), { invalidateAll: true, replaceState: true, state: {} });
     } catch {
       error = 'An unexpected error occurred. Please try again.';
     } finally {
@@ -149,7 +149,7 @@
         </button>
         <a
           class="w-fit rounded-md border-2 border-zinc-500 bg-zinc-200 p-2 px-4 transition-colors hover:bg-zinc-300 dark:bg-zinc-700 dark:hover:bg-zinc-600"
-          href={resolve('/dash')}
+          href={resolve('dash')}
         >
           Skip
         </a>

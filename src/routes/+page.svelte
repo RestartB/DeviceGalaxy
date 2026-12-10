@@ -2,7 +2,7 @@
   import { page } from '$app/state';
   import { resolve } from '$app/paths';
 
-  import Devices from '$lib/components/Devices.svelte';
+  import Devices from '#lib/components/Devices.svelte';
   import {
     LayoutDashboard,
     LogIn,
@@ -24,7 +24,7 @@
     User
   } from '@lucide/svelte';
 
-  import { env } from '$env/dynamic/public';
+  import { PUBLIC_BASE_DOMAIN } from '$app/env/public';
 
   // Get session from props
   const { data } = $props();
@@ -32,7 +32,7 @@
   const hostname = page.url.hostname;
   let hasSubdomain = false;
 
-  const baseDomain = env.PUBLIC_BASE_DOMAIN || 'devicegalaxy.me';
+  const baseDomain = PUBLIC_BASE_DOMAIN || 'devicegalaxy.me';
   const subdomain = hostname.replace(`.${baseDomain}`, '').replace(baseDomain, '');
 
   if (subdomain && subdomain !== hostname) {
@@ -54,6 +54,7 @@
     />
 
     <meta property="og:title" content="{data.shareUser.name}'s Share" />
+
     <meta
       property="og:description"
       content={data.shareUser.description
@@ -80,16 +81,17 @@
       >
         <div>
           <div class="flex flex-col items-center justify-center gap-4 sm:flex-row">
-            <enhanced:img src="$lib/images/logo/monitor.svg" alt="DeviceGalaxy Logo" />
+            <enhanced:img src="#lib/images/logo/monitor.svg" alt="DeviceGalaxy Logo"></enhanced:img>
+
             <h1 class="text-5xl font-bold" translate="no">DeviceGalaxy</h1>
           </div>
 
           <div class="mt-4 flex items-center justify-center gap-2 sm:mt-0">
             <enhanced:img
-              src="$lib/images/pfp.png"
+              src="#lib/images/pfp.png"
               alt="Restart's PFP"
               class="h-8 w-8 rounded-full border-2"
-            />
+            ></enhanced:img>
             <p class="text-xl">by <strong translate="no">Restart</strong></p>
           </div>
         </div>
@@ -105,7 +107,7 @@
         <div class="flex w-full flex-wrap items-center justify-center gap-2">
           {#if data.user}
             <a
-              href={resolve('/dash')}
+              href={resolve('dash')}
               class="flex h-11 cursor-pointer items-center justify-center gap-2 rounded-full border-2 border-zinc-400 bg-zinc-100 px-4 py-2 font-bold text-nowrap transition-colors hover:bg-zinc-200 dark:bg-zinc-800 dark:hover:bg-zinc-700"
             >
               <LayoutDashboard size="20" class="shrink-0" />
@@ -113,14 +115,14 @@
             </a>
           {:else}
             <a
-              href={resolve('/dash/auth/login')}
+              href={resolve('dash/auth/login')}
               class="flex h-11 cursor-pointer items-center justify-center gap-2 rounded-full border-2 border-zinc-400 bg-zinc-100 px-4 py-2 font-bold text-nowrap transition-colors hover:bg-zinc-200 dark:bg-zinc-800 dark:hover:bg-zinc-700"
             >
               <LogIn size="20" class="shrink-0" />
               Log in
             </a>
             <a
-              href={resolve('/dash/auth/signup')}
+              href={resolve('dash/auth/signup')}
               class="flex h-11 cursor-pointer items-center justify-center gap-2 rounded-full border-2 border-zinc-400 bg-zinc-100 px-4 py-2 font-bold text-nowrap transition-colors hover:bg-zinc-200 dark:bg-zinc-800 dark:hover:bg-zinc-700"
             >
               <UserPlus size="20" class="shrink-0" />
@@ -128,7 +130,7 @@
             </a>
           {/if}
           <a
-            href={resolve('/open-source')}
+            href={resolve('open-source')}
             class="flex h-11 cursor-pointer items-center justify-center gap-2 rounded-full border-2 border-zinc-400 bg-zinc-100 px-4 py-2 font-bold text-nowrap transition-colors hover:bg-zinc-200 dark:bg-zinc-800 dark:hover:bg-zinc-700"
           >
             <Heart size="20" class="shrink-0" />
@@ -191,9 +193,9 @@
               </li>
               <li class="flex items-center gap-2">
                 <Info size="20" class="shrink-0" />
-                <span
-                  >Set <strong>CPU, GPU, Memory, Hard Drive, OS</strong> and <strong>Brand</strong> attributes.</span
-                >
+                <span>
+                  Set <strong>CPU, GPU, Memory, Hard Drive, OS</strong> and <strong>Brand</strong> attributes.
+                </span>
               </li>
               <li class="flex items-center gap-2">
                 <Tag size="20" class="shrink-0" />
@@ -239,9 +241,9 @@
               </li>
               <li class="flex items-center gap-2">
                 <Funnel size="20" class="shrink-0" />
-                <span
-                  >Set <strong>CPU, Memory, Hard Drive, OS, Brand</strong> and <strong>tag</strong> filters.</span
-                >
+                <span>
+                  Set <strong>CPU, Memory, Hard Drive, OS, Brand</strong> and <strong>tag</strong> filters.
+                </span>
               </li>
               <li class="flex items-center gap-2">
                 <Search size="20" class="shrink-0" />
@@ -258,10 +260,10 @@
             <div class="flex w-full items-center justify-center gap-2">
               <span class="shrink-0">
                 <enhanced:img
-                  src="$lib/images/pfp.png"
+                  src="#lib/images/pfp.png"
                   alt="Restart's PFP"
                   class="aspect-square h-12 w-12 rounded-full"
-                />
+                ></enhanced:img>
               </span>
               <div class="flex flex-1 flex-col justify-center text-start">
                 <p class="w-fit text-xl font-semibold" translate="no">Restart</p>
@@ -281,10 +283,10 @@
 
                 <div class="shrink-0">
                   <enhanced:img
-                    src="$lib/images/pfp.png"
+                    src="#lib/images/pfp.png"
                     alt="Restart's PFP"
                     class="aspect-square h-25 w-25 rounded-lg"
-                  />
+                  ></enhanced:img>
                 </div>
               </div>
             </div>
@@ -303,10 +305,10 @@
               </li>
               <li class="flex items-center gap-2">
                 <Monitor size="20" class="shrink-0" />
-                <span
-                  >Share your <strong>entire collection,</strong> or a
-                  <strong>specific device.</strong></span
-                >
+                <span>
+                  Share your <strong>entire collection,</strong> or a
+                  <strong>specific device.</strong>
+                </span>
               </li>
               <li class="flex items-center gap-2">
                 <Ban size="20" class="shrink-0" />
@@ -354,13 +356,14 @@
           <h2 class="text-center text-4xl">
             Ready to <span
               class="bg-linear-to-br from-[#ad42ff] to-[#1700c5] bg-clip-text font-bold text-transparent dark:from-[#e0b7ff] dark:to-[#9966ff]"
-              >create your galaxy?</span
             >
+              create your galaxy?
+            </span>
           </h2>
           <div class="flex w-full flex-wrap items-center justify-center gap-2">
             {#if data.user}
               <a
-                href={resolve('/dash')}
+                href={resolve('dash')}
                 class="flex h-11 cursor-pointer items-center justify-center gap-2 rounded-full border-2 border-zinc-400 bg-zinc-100 px-4 py-2 font-bold text-nowrap transition-colors hover:bg-zinc-200 dark:bg-zinc-800 dark:hover:bg-zinc-700"
               >
                 <LayoutDashboard size="20" class="shrink-0" />
@@ -368,14 +371,14 @@
               </a>
             {:else}
               <a
-                href={resolve('/dash/auth/login')}
+                href={resolve('dash/auth/login')}
                 class="flex h-11 cursor-pointer items-center justify-center gap-2 rounded-full border-2 border-zinc-400 bg-zinc-100 px-4 py-2 font-bold text-nowrap transition-colors hover:bg-zinc-200 dark:bg-zinc-800 dark:hover:bg-zinc-700"
               >
                 <LogIn size="20" class="shrink-0" />
                 Log in
               </a>
               <a
-                href={resolve('/dash/auth/signup')}
+                href={resolve('dash/auth/signup')}
                 class="flex h-11 cursor-pointer items-center justify-center gap-2 rounded-full border-2 border-zinc-400 bg-zinc-100 px-4 py-2 font-bold text-nowrap transition-colors hover:bg-zinc-200 dark:bg-zinc-800 dark:hover:bg-zinc-700"
               >
                 <UserPlus size="20" class="shrink-0" />

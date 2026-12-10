@@ -4,11 +4,11 @@ import { existsSync } from 'fs';
 import { readFile, unlink } from 'fs/promises';
 import { join } from 'path';
 
-import { db } from '$lib/server/db';
+import { db } from '#lib/server/db/index.ts';
 import { eq } from 'drizzle-orm';
-import { user } from '$lib/server/db/schema';
+import { user } from '#lib/server/db/schema.ts';
 
-import { env } from '$env/dynamic/private';
+import { DATA_PATH } from '$app/env/private';
 
 export async function GET({ params }) {
   const userId = params.userid;
@@ -23,7 +23,7 @@ export async function GET({ params }) {
     return json({ error: 'Image not found' }, { status: 404 });
   }
 
-  const imagePath = join(env.DATA_PATH, 'pfp', userData.id + '.webp');
+  const imagePath = join(DATA_PATH, 'pfp', userData.id + '.webp');
   if (!existsSync(imagePath)) {
     return json({ error: 'Image not found' }, { status: 404 });
   }
@@ -61,8 +61,8 @@ export async function DELETE({ locals, params }) {
   await db.update(user).set({ image: null }).where(eq(user.id, userId));
 
   try {
-    if (existsSync(join(env.DATA_PATH, 'pfp', locals.user.id + '.webp'))) {
-      await unlink(join(env.DATA_PATH, 'pfp', locals.user.id + '.webp'));
+    if (existsSync(join(DATA_PATH, 'pfp', locals.user.id + '.webp'))) {
+      await unlink(join(DATA_PATH, 'pfp', locals.user.id + '.webp'));
     } else {
       return json({ error: 'No profile picture found' }, { status: 404 });
     }

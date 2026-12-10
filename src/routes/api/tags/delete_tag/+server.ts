@@ -1,8 +1,8 @@
 import { error, json } from '@sveltejs/kit';
-import { db } from '$lib/server/db';
+import { db } from '#lib/server/db/index.ts';
 import { eq, and, sql } from 'drizzle-orm';
-import { userDevices, tags } from '$lib/server/db/schema';
-import { tagActionLimiter } from '$lib/server/limiters/passwordReset';
+import { userDevices, tags } from '#lib/server/db/schema.ts';
+import { tagActionLimiter } from '#lib/server/limiters/passwordReset.ts';
 
 export async function DELETE(event) {
   if (!event.locals.user) {

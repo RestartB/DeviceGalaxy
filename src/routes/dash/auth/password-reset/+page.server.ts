@@ -2,15 +2,15 @@ import { error } from '@sveltejs/kit';
 
 import { superValidate, fail, message } from 'sveltekit-superforms';
 import { zod4 } from 'sveltekit-superforms/adapters';
-import { enterEmailSchema } from '$lib/schema/resetPassword';
+import { enterEmailSchema } from '#lib/schema/resetPassword.ts';
 
-import { auth } from '$lib/server/auth';
-import { verifyTurnstile } from '$lib/index';
+import { auth } from '#lib/server/auth.ts';
+import { verifyTurnstile } from '#lib/index.ts';
 
-import { passwordResetLimiter } from '$lib/server/limiters/passwordReset';
+import { passwordResetLimiter } from '#lib/server/limiters/passwordReset.ts';
 
-import { env as publicEnv } from '$env/dynamic/public';
-import { env } from '$env/dynamic/private';
+import { PUBLIC_TURNSTILE_ENABLED } from '$app/env/public';
+import { BETTER_AUTH_URL } from '$app/env/private';
 
 export const load = async () => {
   const enterEmailForm = await superValidate(zod4(enterEmailSchema));
@@ -30,7 +30,7 @@ export const actions = {
       return fail(400, { form });
     }
 
-    if (publicEnv.PUBLIC_TURNSTILE_ENABLED.toLowerCase() === 'true') {
+    if (PUBLIC_TURNSTILE_ENABLED.toLowerCase() === 'true') {
       if (form.data['cf-turnstile-response']) {
         // Verify Turnstile token
         const isValid = await verifyTurnstile(
@@ -49,7 +49,7 @@ export const actions = {
       headers: event.request.headers,
       body: {
         email: form.data.email,
-        redirectTo: env.BETTER_AUTH_URL + '/dash/auth/password-reset/finish'
+        redirectTo: BETTER_AUTH_URL + '/dash/auth/password-reset/finish'
       }
     });
 

@@ -4,7 +4,7 @@
   import { resolve } from '$app/paths';
   import { toast } from 'svelte-sonner';
 
-  import { authClient } from '$lib/client';
+  import { authClient } from '#lib/client.ts';
   import {
     X,
     Pencil,
@@ -50,7 +50,7 @@
     if (newPassword) {
       try {
         const { error } = await authClient.changePassword({
-          newPassword: newPassword,
+          newPassword,
           currentPassword: oldPassword,
           revokeOtherSessions: revokeSessions
         });
@@ -87,7 +87,7 @@
       });
 
       if (data?.status) {
-        await goto(resolve('/dash/auth/setup-2fa'));
+        await goto(resolve('dash/auth/setup-2fa'));
       } else {
         toast.error('Failed to disable 2FA. Check your password is correct, then try again.');
       }
@@ -149,8 +149,10 @@
         <button
           onclick={() => (passwordPopupOpen = false)}
           class="cursor-pointer text-zinc-400 transition-colors hover:text-zinc-600 dark:text-zinc-100 dark:hover:text-zinc-400"
-          aria-label="Close"><X /></button
+          aria-label="Close"
         >
+          <X />
+        </button>
       </div>
       <div class="flex flex-col gap-4 p-6">
         <label for="oldPassword" class="text-sm font-medium">Old Password</label>
@@ -200,8 +202,10 @@
           type="submit"
           class="w-full cursor-pointer rounded-md bg-green-500 px-4 py-2 font-bold text-white transition-colors hover:bg-green-600 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-green-500"
           disabled={oldPassword === '' || newPassword === ''}
-          onclick={changePassword}>Change Password</button
+          onclick={changePassword}
         >
+          Change Password
+        </button>
       </div>
     </div>
   </div>
@@ -226,8 +230,10 @@
         <button
           onclick={() => (reset2FAPopupOpen = false)}
           class="cursor-pointer text-zinc-400 transition-colors hover:text-zinc-600 dark:text-zinc-100 dark:hover:text-zinc-400"
-          aria-label="Close"><X /></button
+          aria-label="Close"
         >
+          <X />
+        </button>
       </div>
       <div class="flex flex-col gap-4 p-6">
         <p>
@@ -249,8 +255,10 @@
           type="submit"
           class="w-full cursor-pointer rounded-md bg-red-500 px-4 py-2 font-bold text-white transition-colors hover:bg-red-600"
           disabled={resetConfirmPassword === ''}
-          onclick={reset2FA}>Reset 2FA</button
+          onclick={reset2FA}
         >
+          Reset 2FA
+        </button>
       </div>
     </div>
   </div>
@@ -275,8 +283,10 @@
         <button
           onclick={() => (disable2FAPopupOpen = false)}
           class="cursor-pointer text-zinc-400 transition-colors hover:text-zinc-600 dark:text-zinc-100 dark:hover:text-zinc-400"
-          aria-label="Close"><X /></button
+          aria-label="Close"
         >
+          <X />
+        </button>
       </div>
       <div class="flex flex-col gap-4 p-6">
         <p>
@@ -298,8 +308,10 @@
           type="submit"
           class="w-full cursor-pointer rounded-md bg-red-500 px-4 py-2 font-bold text-white transition-colors hover:bg-red-600"
           disabled={disableConfirmPassword === ''}
-          onclick={disable2FA}>Disable 2FA</button
+          onclick={disable2FA}
         >
+          Disable 2FA
+        </button>
       </div>
     </div>
   </div>
@@ -356,8 +368,7 @@
       class="flex w-fit cursor-pointer items-center justify-center gap-2 overflow-hidden rounded-lg border-2 border-zinc-400 bg-zinc-200 p-2 font-semibold text-zinc-700 transition-colors hover:bg-zinc-300 dark:bg-zinc-700 dark:text-zinc-200 dark:hover:bg-zinc-600"
       onclick={() => (passwordPopupOpen = true)}
     >
-      <Pencil size="20" />
-      Edit
+      <Pencil size="20" /> Edit
     </button>
   </div>
 
@@ -371,23 +382,21 @@
           class="flex w-fit items-center justify-center gap-2 overflow-hidden rounded-lg border-2 border-zinc-400 bg-zinc-200 p-2 font-semibold text-zinc-700 transition-colors hover:bg-red-300 dark:bg-zinc-700 dark:text-zinc-200 dark:hover:bg-red-600"
           onclick={() => (disable2FAPopupOpen = true)}
         >
-          <Ban size="20" />
-          Disable
+          <Ban size="20" /> Disable
         </button>
+
         <button
           class="flex w-fit items-center justify-center gap-2 overflow-hidden rounded-lg border-2 border-zinc-400 bg-zinc-200 p-2 font-semibold text-zinc-700 transition-colors hover:bg-red-300 dark:bg-zinc-700 dark:text-zinc-200 dark:hover:bg-red-600"
           onclick={() => (reset2FAPopupOpen = true)}
         >
-          <RefreshCw size="20" />
-          Reset
+          <RefreshCw size="20" /> Reset
         </button>
       {:else}
         <a
           class="flex w-fit items-center justify-center gap-2 overflow-hidden rounded-lg border-2 border-zinc-400 bg-zinc-200 p-2 font-semibold text-zinc-700 transition-colors hover:bg-zinc-300 dark:bg-zinc-700 dark:text-zinc-200 dark:hover:bg-zinc-600"
-          href={resolve('/dash/auth/setup-2fa')}
+          href={resolve('dash/auth/setup-2fa')}
         >
-          <Shield size="20" />
-          Enable 2FA
+          <Shield size="20" /> Enable 2FA
         </a>
       {/if}
     </div>

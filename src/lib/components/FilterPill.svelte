@@ -4,7 +4,7 @@
   import Fuse from 'fuse.js';
 
   import type { InferSelectModel } from 'drizzle-orm';
-  import type { cpus, gpus, memory, storage, os, brands } from '$lib/server/db/schema';
+  import type { cpus, gpus, memory, storage, os, brands } from '#lib/server/db/schema.ts';
 
   import { X, Cpu, Gpu, MemoryStick, HardDrive, Cog, Funnel } from '@lucide/svelte';
 
@@ -109,8 +109,10 @@
           <button
             onclick={() => (dropdownOpen = false)}
             class="cursor-pointer text-zinc-400 transition-colors hover:text-zinc-600 dark:text-zinc-100 dark:hover:text-zinc-400"
-            aria-label="Close"><X /></button
+            aria-label="Close"
           >
+            <X />
+          </button>
         </div>
         <input
           type="text"

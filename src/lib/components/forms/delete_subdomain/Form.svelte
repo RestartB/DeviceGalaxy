@@ -5,7 +5,7 @@
   import { zod4Client } from 'sveltekit-superforms/adapters';
   import { superForm } from 'sveltekit-superforms/client';
   import type { SuperValidated, Infer } from 'sveltekit-superforms';
-  import { subdomainSchema } from '$lib/schema/subdomain';
+  import { subdomainSchema } from '#lib/schema/subdomain.ts';
 
   import { Trash, X } from '@lucide/svelte';
 
@@ -62,8 +62,10 @@
         <button
           onclick={() => (subdomainPopupOpen = false)}
           class="cursor-pointer text-zinc-400 transition-colors hover:text-zinc-600 dark:text-zinc-100 dark:hover:text-zinc-400"
-          aria-label="Close"><X /></button
+          aria-label="Close"
         >
+          <X />
+        </button>
       </div>
       <form action="?/deleteSubdomain" method="POST" use:enhance>
         <div class="flex flex-col gap-4 p-6">
@@ -103,8 +105,9 @@
             type="submit"
             class="w-full cursor-pointer rounded-md bg-red-500 px-4 py-2 font-bold text-white transition-colors hover:bg-red-600 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-red-500"
             disabled={$form.subdomain !== user?.subdomain || $allErrors.length > 0}
-            >Delete Subdomain</button
           >
+            Delete Subdomain
+          </button>
         </div>
       </form>
     </div>

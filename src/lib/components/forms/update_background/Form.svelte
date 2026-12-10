@@ -1,11 +1,11 @@
 <script lang="ts">
   import { page } from '$app/state';
   import { toast } from 'svelte-sonner';
-  import { authClient } from '$lib/client';
+  import { authClient } from '#lib/client.ts';
 
   import { zod4Client } from 'sveltekit-superforms/adapters';
   import { superForm, fileProxy } from 'sveltekit-superforms/client';
-  import { backgroundSchema } from '$lib/schema/background';
+  import { backgroundSchema } from '#lib/schema/background.ts';
 
   import { Save } from '@lucide/svelte';
 

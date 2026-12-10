@@ -2,7 +2,7 @@
   let { data } = $props();
 
   import { page } from '$app/state';
-  import Device from '$lib/components/Device.svelte';
+  import Device from '#lib/components/Device.svelte';
 
   const utf8Arr = new TextEncoder().encode(`${data.share.id}-${data.device?.id}`);
   const base64Encoded = btoa(String.fromCharCode(...utf8Arr));

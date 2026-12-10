@@ -244,8 +244,10 @@
         <button
           onclick={() => (shareOverlayOpen = false)}
           class="cursor-pointer text-zinc-400 transition-colors hover:text-zinc-600 dark:text-zinc-100 dark:hover:text-zinc-400"
-          aria-label="Close"><X /></button
+          aria-label="Close"
         >
+          <X />
+        </button>
       </div>
 
       <div class="flex flex-col gap-4 p-6">

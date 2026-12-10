@@ -6,12 +6,12 @@
 
   import { superForm } from 'sveltekit-superforms';
   import { zod4Client } from 'sveltekit-superforms/adapters';
-  import { newUserSchema } from '$lib/schema/newUser';
+  import { newUserSchema } from '#lib/schema/newUser.ts';
 
   import { UserPlus } from '@lucide/svelte';
   import { toast } from 'svelte-sonner';
 
-  import { env } from '$env/dynamic/public';
+  import { PUBLIC_TURNSTILE_ENABLED, PUBLIC_TURNSTILE_SITE_KEY } from '$app/env/public';
 
   const { data } = $props();
   let reset = $state<() => void>();
@@ -35,8 +35,9 @@
   $effect(() => {
     if ($message === 'User created successfully') {
       toast.success('Account created successfully! Redirecting to setup...');
+
       setTimeout(() => {
-        goto(resolve('/dash/auth/setup-2fa'));
+        goto(resolve('dash/auth/setup-2fa'));
       }, 2000);
     } else if ($message) {
       toast.error($message);
@@ -62,7 +63,11 @@
     <h1 class="flex items-center justify-center gap-2 text-2xl font-bold">
       <UserPlus /> Create Account
     </h1>
-    <p><strong>Welcome!</strong> Please fill in the details to create your account.</p>
+
+    <p>
+      <strong>Welcome!</strong>
+      Please fill in the details to create your account.
+    </p>
 
     <div class="flex w-full flex-col gap-2">
       <label for="name" class="w-full text-start font-semibold">Name</label>
@@ -112,9 +117,9 @@
       {#if $errors.confirm}<span class="text-red-600">{$errors.confirm}</span>{/if}
     </div>
 
-    {#if env.PUBLIC_TURNSTILE_ENABLED.toLowerCase() === 'true'}
+    {#if PUBLIC_TURNSTILE_ENABLED.toLowerCase() === 'true'}
       <Turnstile
-        siteKey={env.PUBLIC_TURNSTILE_SITE_KEY}
+        siteKey={PUBLIC_TURNSTILE_SITE_KEY}
         theme="auto"
         bind:reset
         on:callback={(event) => {
@@ -122,24 +127,27 @@
           $form['cf-turnstile-response'] = token;
         }}
       />
-      {#if $errors['cf-turnstile-response']}<span class="text-red-600"
-          >{$errors['cf-turnstile-response']}</span
-        >{/if}
+      {#if $errors['cf-turnstile-response']}<span class="text-red-600">
+          {$errors['cf-turnstile-response']}
+        </span>{/if}
     {/if}
 
-    <a href={resolve('/dash/auth/login')} class="text-blue-600 hover:underline dark:text-blue-400">
+    <a href={resolve('dash/auth/login')} class="text-blue-600 hover:underline dark:text-blue-400">
       Already have an account? Log in
     </a>
 
     <p>
-      By signing up, you agree to our <a
-        href={resolve('/policy/tos')}
-        class="text-blue-600 hover:underline dark:text-blue-400">Terms of Service</a
-      >
+      By signing up, you agree to our
+
+      <a href={resolve('policy/tos')} class="text-blue-600 hover:underline dark:text-blue-400">
+        Terms of Service
+      </a>
+
       and
-      <a href={resolve('/policy/privacy')} class="text-blue-600 hover:underline dark:text-blue-400"
-        >Privacy Policy</a
-      >.
+
+      <a href={resolve('policy/privacy')} class="text-blue-600 hover:underline dark:text-blue-400">
+        Privacy Policy
+      </a>.
     </p>
 
     <button

@@ -1,5 +1,5 @@
 import { z } from 'zod/v4';
-import { env } from '$env/dynamic/public';
+import { PUBLIC_TURNSTILE_ENABLED } from '$app/env/public';
 
 export const newUserSchema = z
   .object({
@@ -14,7 +14,7 @@ export const newUserSchema = z
       .min(8, 'Please confirm your password.')
       .max(128, 'Password must be 128 characters or less'),
     'cf-turnstile-response':
-      env.PUBLIC_TURNSTILE_ENABLED.toLowerCase() === 'true'
+      PUBLIC_TURNSTILE_ENABLED.toLowerCase() === 'true'
         ? z.string().nonempty('Please complete the Captcha.')
         : z.string().optional()
   })

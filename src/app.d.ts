@@ -1,6 +1,6 @@
 // See https://svelte.dev/docs/kit/types#app.d.ts
 
-import { auth } from '$lib/server/auth';
+import { auth } from '#lib/server/auth.ts';
 
 // for information about these interfaces
 declare global {

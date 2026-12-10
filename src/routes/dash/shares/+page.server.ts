@@ -1,18 +1,18 @@
 import { redirect, error } from '@sveltejs/kit';
 
 import { eq, and, asc } from 'drizzle-orm';
-import { db } from '$lib/server/db';
+import { db } from '#lib/server/db/index.ts';
 import type { InferSelectModel } from 'drizzle-orm';
-import { shares, userDevices, user } from '$lib/server/db/schema';
+import { shares, userDevices, user } from '#lib/server/db/schema.ts';
 
 import { fail, setError, message } from 'sveltekit-superforms';
 import { superValidate } from 'sveltekit-superforms/server';
 import { zod4 } from 'sveltekit-superforms/adapters';
 
-import { subdomainSchema } from '$lib/schema/subdomain';
-import { discordVerificationSchema } from '$lib/schema/discordVerification';
+import { subdomainSchema } from '#lib/schema/subdomain.ts';
+import { discordVerificationSchema } from '#lib/schema/discordVerification.ts';
 
-import { generateShareId } from '$lib';
+import { generateShareId } from '#lib';
 
 export const load = async ({ locals }) => {
   if (!locals.user) {

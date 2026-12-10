@@ -2,12 +2,12 @@ import { error } from '@sveltejs/kit';
 
 import { superValidate, message, fail } from 'sveltekit-superforms';
 import { zod4 } from 'sveltekit-superforms/adapters';
-import { newUserSchema } from '$lib/schema/newUser';
+import { newUserSchema } from '#lib/schema/newUser.ts';
 
-import { auth } from '$lib/server/auth';
-import { verifyTurnstile } from '$lib/index';
+import { auth } from '#lib/server/auth.ts';
+import { verifyTurnstile } from '#lib/index.ts';
 
-import { env } from '$env/dynamic/public';
+import { PUBLIC_TURNSTILE_ENABLED } from '$app/env/public';
 
 export const load = async () => {
   const newUserForm = await superValidate(zod4(newUserSchema));
@@ -22,7 +22,7 @@ export const actions = {
       return fail(400, { form });
     }
 
-    if (env.PUBLIC_TURNSTILE_ENABLED.toLowerCase() === 'true') {
+    if (PUBLIC_TURNSTILE_ENABLED.toLowerCase() === 'true') {
       if (form.data['cf-turnstile-response']) {
         // Verify Turnstile token
         const isValid = await verifyTurnstile(

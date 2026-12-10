@@ -1,8 +1,8 @@
 import { json } from '@sveltejs/kit';
-import { db } from '$lib/server/db';
+import { db } from '#lib/server/db/index.ts';
 import { eq, and } from 'drizzle-orm';
-import { userDevices, shares } from '$lib/server/db/schema';
-import { generateShareId } from '$lib';
+import { userDevices, shares } from '#lib/server/db/schema.ts';
+import { generateShareId } from '#lib';
 
 export async function POST({ locals, request }) {
   if (!locals.user) {

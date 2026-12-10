@@ -6,12 +6,12 @@
 
   import { superForm } from 'sveltekit-superforms';
   import { zod4Client } from 'sveltekit-superforms/adapters';
-  import { logInSchema } from '$lib/schema/logIn';
+  import { logInSchema } from '#lib/schema/logIn.ts';
 
   import { LogIn } from '@lucide/svelte';
   import { toast } from 'svelte-sonner';
 
-  import { env } from '$env/dynamic/public';
+  import { PUBLIC_TURNSTILE_ENABLED, PUBLIC_TURNSTILE_SITE_KEY } from '$app/env/public';
 
   const { data } = $props();
   let reset = $state<() => void>();
@@ -39,8 +39,9 @@
   $effect(() => {
     if ($message === 'User logged in successfully') {
       toast.success('Logged in! Redirecting...');
+
       setTimeout(() => {
-        goto(resolve('/dash'));
+        goto(resolve('dash'));
       }, 2000);
     } else if ($message) {
       toast.error($message);
@@ -81,10 +82,11 @@
       <div class="flex flex-col justify-between gap-2 xxxs:flex-row xxxs:items-center">
         <label for="password" class="w-fit text-start font-semibold">Password</label>
         <a
-          href={resolve('/dash/auth/password-reset')}
+          href={resolve('dash/auth/password-reset')}
           class="w-fit shrink-0 text-nowrap text-blue-600 hover:underline dark:text-blue-400"
-          >Forgot password?</a
         >
+          Forgot password?
+        </a>
       </div>
       <input
         class="w-full rounded-full border-2 border-zinc-500 bg-zinc-200 p-2 px-4 text-start dark:bg-zinc-700"
@@ -96,9 +98,9 @@
       {#if $errors.password}<span class="text-red-600">{$errors.password}</span>{/if}
     </div>
 
-    {#if env.PUBLIC_TURNSTILE_ENABLED.toLowerCase() === 'true'}
+    {#if PUBLIC_TURNSTILE_ENABLED.toLowerCase() === 'true'}
       <Turnstile
-        siteKey={env.PUBLIC_TURNSTILE_SITE_KEY}
+        siteKey={PUBLIC_TURNSTILE_SITE_KEY}
         bind:reset
         on:callback={(event) => {
           // Required when using client side validation
@@ -107,23 +109,26 @@
       />
     {/if}
 
-    {#if $errors['cf-turnstile-response']}<span class="text-red-600"
-        >{$errors['cf-turnstile-response']}</span
-      >{/if}
+    {#if $errors['cf-turnstile-response']}<span class="text-red-600">
+        {$errors['cf-turnstile-response']}
+      </span>{/if}
 
-    <a href={resolve('/dash/auth/signup')} class="text-blue-600 hover:underline dark:text-blue-400">
+    <a href={resolve('dash/auth/signup')} class="text-blue-600 hover:underline dark:text-blue-400">
       Don't have an account? Sign up
     </a>
 
     <p>
-      By continuing, you agree to our <a
-        href={resolve('/policy/tos')}
-        class="text-blue-600 hover:underline dark:text-blue-400">Terms of Service</a
-      >
+      By continuing, you agree to our
+
+      <a href={resolve('policy/tos')} class="text-blue-600 hover:underline dark:text-blue-400">
+        Terms of Service
+      </a>
+
       and
-      <a href={resolve('/policy/privacy')} class="text-blue-600 hover:underline dark:text-blue-400"
-        >Privacy Policy</a
-      >.
+
+      <a href={resolve('policy/privacy')} class="text-blue-600 hover:underline dark:text-blue-400">
+        Privacy Policy
+      </a>.
     </p>
 
     <button

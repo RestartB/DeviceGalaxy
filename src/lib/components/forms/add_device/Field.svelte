@@ -4,7 +4,7 @@
   import type { FuseResult } from 'fuse.js';
 
   import type { InferSelectModel } from 'drizzle-orm';
-  import type { cpus, memory, storage, os, brands } from '$lib/server/db/schema';
+  import type { cpus, memory, storage, os, brands } from '#lib/server/db/schema.ts';
 
   type CPU = InferSelectModel<typeof cpus>;
   type Memory = InferSelectModel<typeof memory>;

@@ -3,13 +3,13 @@ import { twoFactorClient, adminClient, inferAdditionalFields } from 'better-auth
 import { goto } from '$app/navigation';
 import { resolve } from '$app/paths';
 
-import type { auth } from '$lib/server/auth';
+import type { auth } from '#lib/server/auth.ts';
 
 export const authClient = createAuthClient({
   plugins: [
     twoFactorClient({
       onTwoFactorRedirect() {
-        goto(resolve('/dash/auth/verify-2fa'));
+        goto(resolve('dash/auth/verify-2fa'));
       }
     }),
     adminClient(),

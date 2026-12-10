@@ -1,8 +1,8 @@
 import { error } from '@sveltejs/kit';
 
 import { sql } from 'drizzle-orm';
-import { db } from '$lib/server/db';
-import { user, session, account, verification } from '$lib/server/db/schema';
+import { db } from '#lib/server/db/index.ts';
+import { user, session, account, verification } from '#lib/server/db/schema.ts';
 
 import type { PageServerLoad } from './$types';
 

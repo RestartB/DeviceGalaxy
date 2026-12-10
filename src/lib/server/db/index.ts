@@ -4,13 +4,13 @@ import { migrate } from 'drizzle-orm/libsql/migrator';
 import * as schema from './schema';
 
 import { join, resolve } from 'path';
-import { env } from '$env/dynamic/private';
+import { DATABASE_PATH } from '$app/env/private';
 import { exit } from 'process';
 
 // Import DATABASE_PATH directly from the environment
-if (!env.DATABASE_PATH) throw new Error('DATABASE_PATH is not set');
+if (!DATABASE_PATH) throw new Error('DATABASE_PATH is not set');
 
-let dbUrl = join(env.DATABASE_PATH, 'data.db');
+let dbUrl = join(DATABASE_PATH, 'data.db');
 if (!dbUrl.startsWith('file:') && !dbUrl.startsWith('http')) {
   const absolutePath = resolve(dbUrl);
   dbUrl = `file://${absolutePath}`;

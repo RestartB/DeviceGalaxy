@@ -12,8 +12,8 @@
     MoveLeftIcon,
     MoveRightIcon
   } from '@lucide/svelte';
-  import Avatar from '$lib/components/Avatar.svelte';
-  import AttributeTile from '$lib/components/AttributeTile.svelte';
+  import Avatar from '#lib/components/Avatar.svelte';
+  import AttributeTile from '#lib/components/AttributeTile.svelte';
 
   const { data, shareID } = $props();
   const device = data.device;

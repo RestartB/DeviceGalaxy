@@ -2,24 +2,24 @@ import { error } from '@sveltejs/kit';
 
 import { superValidate, message, fail } from 'sveltekit-superforms';
 import { zod4 } from 'sveltekit-superforms/adapters';
-import { newDeviceSchema } from '$lib/schema/newDevice';
-import { editDeviceSchema } from '$lib/schema/editDevice';
-import { newTagSchema } from '$lib/schema/newTag';
+import { newDeviceSchema } from '#lib/schema/newDevice.ts';
+import { editDeviceSchema } from '#lib/schema/editDevice.ts';
+import { newTagSchema } from '#lib/schema/newTag.ts';
 
 import { eq, and, count } from 'drizzle-orm';
-import { db } from '$lib/server/db';
+import { db } from '#lib/server/db/index.ts';
 import type { InferSelectModel } from 'drizzle-orm';
-import { userDevices, cpus, gpus, memory, storage, os, brands } from '$lib/server/db/schema';
+import { userDevices, cpus, gpus, memory, storage, os, brands } from '#lib/server/db/schema.ts';
 
-import deleteOrphans from '$lib/deleteOrphans';
+import deleteOrphans from '#lib/deleteOrphans.ts';
 
 import sharp from 'sharp';
 import { existsSync } from 'fs';
 import { writeFile, unlink, mkdir } from 'fs/promises';
 import { join } from 'path';
 
-import { env } from '$env/dynamic/private';
-import { deviceActionLimiter } from '$lib/server/limiters/passwordReset';
+import { DEVICE_LIMIT, DATA_PATH } from '$app/env/private';
+import { deviceActionLimiter } from '#lib/server/limiters/passwordReset.ts';
 
 export const load = async () => {
   const newDeviceForm = await superValidate(zod4(newDeviceSchema));
@@ -57,11 +57,8 @@ export const actions = {
       .where(eq(userDevices.userId, event.locals.user.id))
       .get();
 
-    if (deviceCount && deviceCount.count >= parseInt(env.DEVICE_LIMIT)) {
-      return error(
-        403,
-        `Device limit reached. You can only have up to ${env.DEVICE_LIMIT} devices.`
-      );
+    if (deviceCount && deviceCount.count >= parseInt(DEVICE_LIMIT)) {
+      return error(403, `Device limit reached. You can only have up to ${DEVICE_LIMIT} devices.`);
     }
 
     // Check that all provided tags exist
@@ -256,7 +253,7 @@ export const actions = {
         const processedImages: string[] = [];
         if (form.data.images && form.data.images.length > 0) {
           for (const image of form.data.images) {
-            const uploadDir = join(env.DATA_PATH, 'device', deviceID.toString());
+            const uploadDir = join(DATA_PATH, 'device', deviceID.toString());
             await mkdir(uploadDir, { recursive: true });
 
             // Get unique path for image
@@ -519,11 +516,12 @@ export const actions = {
           if (imagesToDelete.length > 0) {
             for (const imageId of imagesToDelete) {
               const imagePath = join(
-                env.DATA_PATH,
+                DATA_PATH,
                 'device',
                 existingDevice.id.toString(),
                 imageId + '.webp'
               );
+
               try {
                 if (existsSync(imagePath)) {
                   await unlink(imagePath);
@@ -538,7 +536,7 @@ export const actions = {
         // Upload new images
         if (form.data.newImages && form.data.newImages.length > 0) {
           for (const image of form.data.newImages) {
-            const uploadDir = join(env.DATA_PATH, 'device', existingDevice.id.toString());
+            const uploadDir = join(DATA_PATH, 'device', existingDevice.id.toString());
             await mkdir(uploadDir, { recursive: true });
 
             // Get unique path for image

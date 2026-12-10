@@ -5,17 +5,17 @@
   import { goto } from '$app/navigation';
   import { resolve } from '$app/paths';
 
-  import AddDeviceForm from '$lib/components/forms/add_device/Form.svelte';
-  import CreateTagForm from '$lib/components/forms/add_tag/Form.svelte';
-  import Avatar from '$lib/components/Avatar.svelte';
-  import DeviceCard from '$lib/components/DeviceCard.svelte';
+  import AddDeviceForm from '#lib/components/forms/add_device/Form.svelte';
+  import CreateTagForm from '#lib/components/forms/add_tag/Form.svelte';
+  import Avatar from '#lib/components/Avatar.svelte';
+  import DeviceCard from '#lib/components/DeviceCard.svelte';
   import { Shield, Monitor, Tag } from '@lucide/svelte';
 
   let createDevicePopupOpen = $state(false);
   let createTagPopupOpen = $state(false);
 
   function refreshAll() {
-    goto(resolve('/dash'));
+    goto(resolve('dash'));
   }
 </script>
 
@@ -64,7 +64,7 @@
         {#if !data.user.twoFactorEnabled}
           <a
             class="flex h-11 cursor-pointer items-center justify-center gap-2 rounded-full border-2 border-zinc-400 bg-zinc-100 px-4 py-2 font-bold text-nowrap transition-colors hover:bg-zinc-200 dark:bg-zinc-800 dark:hover:bg-zinc-600"
-            href={resolve('/dash/auth/setup-2fa')}
+            href={resolve('dash/auth/setup-2fa')}
             title="Enable 2FA"
           >
             <Shield size="20" />
@@ -75,15 +75,14 @@
           class="flex h-11 cursor-pointer items-center justify-center gap-2 rounded-full border-2 border-zinc-400 bg-green-600 px-4 py-2 font-bold text-nowrap text-white transition-colors hover:bg-green-500"
           onclick={() => (createDevicePopupOpen = true)}
         >
-          <Monitor size="20" />
-          Add New Device
+          <Monitor size="20" /> Add New Device
         </button>
+
         <button
           class="flex h-11 cursor-pointer items-center justify-center gap-2 rounded-full border-2 border-zinc-400 bg-blue-600 px-4 py-2 font-bold text-nowrap text-white transition-colors hover:bg-blue-500"
           onclick={() => (createTagPopupOpen = true)}
         >
-          <Tag size="20" />
-          Add New Tag
+          <Tag size="20" /> Add New Tag
         </button>
       </div>
     </div>
@@ -106,7 +105,7 @@
         {:else if data.totalCount > 5}
           <a
             class="relative flex max-w-sm min-w-50 flex-1 flex-col items-center justify-center gap-2 overflow-hidden rounded-lg border-2 border-zinc-400 bg-zinc-200 p-4 shadow-md sm:min-w-80 dark:bg-zinc-700"
-            href={resolve('/dash/devices')}
+            href={resolve('dash/devices')}
           >
             <div
               class="mt-auto flex max-w-full flex-col items-center justify-center gap-2 overflow-hidden"
@@ -145,7 +144,7 @@
         {:else if data.totalCount > 5}
           <a
             class="relative flex max-w-sm min-w-50 flex-1 flex-col items-center justify-center gap-2 overflow-hidden rounded-lg border-2 border-zinc-400 bg-zinc-200 p-4 shadow-md sm:min-w-80 dark:bg-zinc-700"
-            href={resolve('/dash/devices')}
+            href={resolve('dash/devices')}
           >
             <div
               class="mt-auto flex max-w-full flex-col items-center justify-center gap-2 overflow-hidden"

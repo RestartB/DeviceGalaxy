@@ -1,4 +1,4 @@
-import { browser } from '$app/environment';
+import { browser } from '$app/env';
 import { z } from 'zod/v4';
 
 export const profilePictureSchema = z.object({
@@ -8,8 +8,7 @@ export const profilePictureSchema = z.object({
     .refine(
       (f) => ['image/png', 'image/jpeg', 'image/webp'].includes(f.type),
       'Only PNG, JPEG and WEBP images are allowed.'
-    )
-    // https://www.codu.co/articles/validate-an-image-file-with-zod-jjhied8p
+    ) // https://www.codu.co/articles/validate-an-image-file-with-zod-jjhied8p
     .refine(
       async (f) => {
         if (browser) {

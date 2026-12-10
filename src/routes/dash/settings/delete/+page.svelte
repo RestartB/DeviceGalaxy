@@ -4,7 +4,7 @@
 
   import { superForm } from 'sveltekit-superforms';
   import { zod4Client } from 'sveltekit-superforms/adapters';
-  import { deleteAccountSchema } from '$lib/schema/deleteAccount';
+  import { deleteAccountSchema } from '#lib/schema/deleteAccount.ts';
 
   import { X, Trash } from '@lucide/svelte';
 
@@ -44,8 +44,10 @@
         <button
           onclick={() => (deletePopupOpen = false)}
           class="cursor-pointer text-zinc-400 transition-colors hover:text-zinc-600 dark:text-zinc-100 dark:hover:text-zinc-400"
-          aria-label="Close"><X /></button
+          aria-label="Close"
         >
+          <X />
+        </button>
       </div>
       <form method="POST" class="flex flex-col" action="?/deleteAccount" use:enhance>
         <div class="flex flex-col gap-4 p-6">
@@ -78,8 +80,10 @@
           <button
             type="submit"
             class="w-full cursor-pointer rounded-md bg-red-500 px-4 py-2 font-bold text-white transition-colors hover:bg-red-600 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-red-500"
-            disabled={$form.password === ''}>Delete Account</button
+            disabled={$form.password === ''}
           >
+            Delete Account
+          </button>
         </div>
       </form>
     </div>
@@ -89,10 +93,10 @@
 <div class="flex flex-col gap-4">
   <h3 class="text-2xl font-bold">Delete Account</h3>
   <p>
-    When you delete your account, all data about you will be permanently removed from our systems. <strong
-      >This action is irreversible and cannot be undone.</strong
-    > Data will be permanently removed. If you're ready to do this, click the button below. You will be
-    required to enter your password to confirm before your account is deleted.
+    When you delete your account, all data about you will be permanently removed from our systems. <strong>
+      This action is irreversible and cannot be undone.
+    </strong> Data will be permanently removed. If you're ready to do this, click the button below. You
+    will be required to enter your password to confirm before your account is deleted.
   </p>
 
   <button

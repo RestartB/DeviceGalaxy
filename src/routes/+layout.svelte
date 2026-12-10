@@ -4,21 +4,22 @@
   import { page } from '$app/state';
 
   import { Toaster } from 'svelte-sonner';
-  import Header from '$lib/components/Header.svelte';
-  import Footer from '$lib/components/Footer.svelte';
-  import Suspended from '$lib/components/Suspended.svelte';
+  import Header from '#lib/components/Header.svelte';
+  import Footer from '#lib/components/Footer.svelte';
+  import Suspended from '#lib/components/Suspended.svelte';
 
-  import { env } from '$env/dynamic/public';
+  import { PUBLIC_BASE_DOMAIN } from '$app/env/public';
 
   let { data, children } = $props();
 
   const hostname = page.url.hostname;
-  const baseDomain = env.PUBLIC_BASE_DOMAIN || 'devicegalaxy.me';
+  const baseDomain = PUBLIC_BASE_DOMAIN || 'devicegalaxy.me';
   const subdomain = hostname.replace(`.${baseDomain}`, '').replace(baseDomain, '');
 
   const hasSubdomain = $state(subdomain && subdomain !== hostname ? true : false);
 
   onNavigate((navigation) => {
+    if (navigation.shallow && navigation.type === 'goto') return;
     if (!document.startViewTransition) return;
 
     if (!navigation.to || !navigation.from) return;
@@ -40,6 +41,7 @@
     {/if}
 
     <meta name="theme-color" content="#6463FF" data-react-helmet="true" />
+
     <meta name="description" content="Manage and share your galaxy of devices." />
 
     <meta property="og:title" content="DeviceGalaxy" />

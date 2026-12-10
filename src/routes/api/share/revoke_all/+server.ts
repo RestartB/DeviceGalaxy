@@ -1,7 +1,7 @@
 import { json } from '@sveltejs/kit';
-import { db } from '$lib/server/db';
+import { db } from '#lib/server/db/index.ts';
 import { eq, and } from 'drizzle-orm';
-import { shares } from '$lib/server/db/schema';
+import { shares } from '#lib/server/db/schema.ts';
 
 export async function DELETE({ locals }) {
   if (!locals.user) {
