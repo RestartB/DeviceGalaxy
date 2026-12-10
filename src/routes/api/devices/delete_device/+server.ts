@@ -1,4 +1,4 @@
-import { error, json } from '@sveltejs/kit';
+import { error } from '@sveltejs/kit';
 import { db } from '#lib/server/db/index.ts';
 import { eq, and } from 'drizzle-orm';
 import { userDevices, cpus, gpus, memory, storage, os, brands } from '#lib/server/db/schema.ts';
@@ -15,7 +15,7 @@ import { deviceActionLimiter } from '#lib/server/limiters/passwordReset.ts';
 export async function DELETE(event) {
   // Check if the user is authenticated
   if (!event.locals.user) {
-    return json({ error: 'Unauthorized' }, { status: 401 });
+    return Response.json({ error: 'Unauthorized' }, { status: 401 });
   }
 
   if (await deviceActionLimiter.isLimited(event))
@@ -23,7 +23,7 @@ export async function DELETE(event) {
 
   const deviceId = event.url.searchParams.get('id');
   if (!deviceId) {
-    return json({ message: 'Device ID is required' }, { status: 400 });
+    return Response.json({ message: 'Device ID is required' }, { status: 400 });
   }
 
   try {
@@ -36,12 +36,12 @@ export async function DELETE(event) {
       .get();
 
     if (!device) {
-      return json({ error: 'Device not found' }, { status: 404 });
+      return Response.json({ error: 'Device not found' }, { status: 404 });
     }
 
     await db.transaction(async (tx) => {
       if (!event.locals.user) {
-        return json({ error: 'Unauthorized' }, { status: 401 });
+        return Response.json({ error: 'Unauthorized' }, { status: 401 });
       }
 
       await tx.delete(userDevices).where(eq(userDevices.id, parseInt(deviceId)));
@@ -78,9 +78,9 @@ export async function DELETE(event) {
       }
     });
 
-    return json({ success: true });
+    return Response.json({ success: true });
   } catch (error) {
     console.error('Error deleting device:', error);
-    return json({ error: 'Failed to delete device' }, { status: 500 });
+    return Response.json({ error: 'Failed to delete device' }, { status: 500 });
   }
 }

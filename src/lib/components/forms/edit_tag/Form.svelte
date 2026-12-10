@@ -30,6 +30,7 @@
   const { form, errors, allErrors, message, submitting, delayed, timeout, formId, enhance } =
     superForm(sourceForm, {
       validators: zod4Client(newTagSchema),
+      applyAction: false,
       customValidity: false,
       validationMethod: 'auto',
       delayMs: 1000,

@@ -1,4 +1,3 @@
-import { json } from '@sveltejs/kit';
 import { db } from '#lib/server/db/index.ts';
 import { eq, and } from 'drizzle-orm';
 import { userDevices, shares, user } from '#lib/server/db/schema.ts';
@@ -17,13 +16,13 @@ export async function GET(event) {
 
   if (!statusId) {
     console.error('Status ID is required');
-    return json({ error: 'Status ID is required' }, { status: 400 });
+    return Response.json({ error: 'Status ID is required' }, { status: 400 });
   }
 
   const [shareId, deviceId] = statusId.split('-');
   if (!shareId || !deviceId) {
     console.error('Invalid status ID format');
-    return json({ error: 'Invalid status ID format' }, { status: 400 });
+    return Response.json({ error: 'Invalid status ID format' }, { status: 400 });
   }
 
   // Check for share in database
@@ -31,12 +30,12 @@ export async function GET(event) {
 
   if (!share) {
     console.error('Share not found');
-    return json({ error: 'Share not found' }, { status: 404 });
+    return Response.json({ error: 'Share not found' }, { status: 404 });
   }
 
   if (share.type === 2 && share.sharedDevice !== parseInt(deviceId)) {
     console.error('Device does not match share type');
-    return json({ error: 'Device does not match' }, { status: 404 });
+    return Response.json({ error: 'Device does not match' }, { status: 404 });
   }
 
   // Get device
@@ -48,7 +47,7 @@ export async function GET(event) {
 
   if (!device) {
     console.error('Device not found');
-    return json({ error: 'Device not found' }, { status: 404 });
+    return Response.json({ error: 'Device not found' }, { status: 404 });
   }
 
   // Get user
@@ -56,7 +55,7 @@ export async function GET(event) {
 
   if (!userData) {
     console.error('User not found');
-    return json({ error: 'User not found' }, { status: 404 });
+    return Response.json({ error: 'User not found' }, { status: 404 });
   }
 
   const mediaAttachments = [];
@@ -101,5 +100,5 @@ export async function GET(event) {
     visibility: 'public'
   };
 
-  return json(jsonResponse);
+  return Response.json(jsonResponse);
 }

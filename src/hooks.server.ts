@@ -7,9 +7,22 @@ import { svelteKitHandler } from 'better-auth/svelte-kit';
 import { building } from '$app/env';
 
 import { passwordResetLimiter } from '#lib/server/limiters/passwordReset.ts';
-import { PUBLIC_BASE_DOMAIN } from '$app/env/public';
+import {
+  PUBLIC_BASE_DOMAIN,
+  PUBLIC_TURNSTILE_ENABLED,
+  PUBLIC_TURNSTILE_SITE_KEY
+} from '$app/env/public';
+import { TURNSTILE_SECRET_KEY } from '$app/env/private';
 
-initializeDatabase();
+if (!building) {
+  if (
+    PUBLIC_TURNSTILE_ENABLED === 'true' &&
+    (!PUBLIC_TURNSTILE_SITE_KEY.trim() || !TURNSTILE_SECRET_KEY.trim())
+  ) {
+    throw new Error('Turnstile requires PUBLIC_TURNSTILE_SITE_KEY and TURNSTILE_SECRET_KEY');
+  }
+  initializeDatabase();
+}
 
 export const handle: Handle = async ({ event, resolve }) => {
   const baseDomain = PUBLIC_BASE_DOMAIN || 'devicegalaxy.me';
@@ -26,7 +39,7 @@ export const handle: Handle = async ({ event, resolve }) => {
   ) {
     const newUrl = new URL(event.url.toString());
     newUrl.hostname = baseDomain;
-    return redirect(307, newUrl.toString());
+    return redirect(307, newUrl.toString(), { external: [newUrl.origin] });
   }
 
   if (event.url.pathname === '/api/auth/request-password-reset') {

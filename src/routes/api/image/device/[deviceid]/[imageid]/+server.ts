@@ -1,5 +1,3 @@
-import { json } from '@sveltejs/kit';
-
 import { existsSync } from 'fs';
 import { readFile } from 'fs/promises';
 import { join } from 'path';
@@ -15,17 +13,17 @@ export async function GET({ locals, url, params }) {
   const shareId = url.searchParams.get('share');
 
   if (!locals.user && !shareId) {
-    return json({ error: 'Unauthorized' }, { status: 401 });
+    return Response.json({ error: 'Unauthorized' }, { status: 401 });
   }
 
   const deviceId = params.deviceid;
   if (!deviceId) {
-    return json({ message: 'Device ID is required' }, { status: 400 });
+    return Response.json({ message: 'Device ID is required' }, { status: 400 });
   }
 
   const imageId = params.imageid;
   if (!imageId) {
-    return json({ message: 'Image ID is required' }, { status: 400 });
+    return Response.json({ message: 'Image ID is required' }, { status: 400 });
   }
 
   let device;
@@ -34,11 +32,11 @@ export async function GET({ locals, url, params }) {
     const share = await db.select().from(shares).where(eq(shares.id, shareId)).get();
 
     if (!share) {
-      return json({ error: 'Share not found' }, { status: 404 });
+      return Response.json({ error: 'Share not found' }, { status: 404 });
     }
 
     if (share.type !== 0 && share.sharedDevice !== parseInt(deviceId)) {
-      return json({ error: 'Device does not match share' }, { status: 401 });
+      return Response.json({ error: 'Device does not match share' }, { status: 401 });
     }
 
     device = await db
@@ -55,7 +53,7 @@ export async function GET({ locals, url, params }) {
   }
 
   if (!device) {
-    return json({ error: 'Device not found' }, { status: 404 });
+    return Response.json({ error: 'Device not found' }, { status: 404 });
   }
 
   if (
@@ -64,13 +62,13 @@ export async function GET({ locals, url, params }) {
     device.internalImages.length === 0 ||
     !device.internalImages.includes(imageId)
   ) {
-    return json({ error: 'Image not found' }, { status: 404 });
+    return Response.json({ error: 'Image not found' }, { status: 404 });
   }
 
   // src/routes/api/image/device/[deviceid]/[imageid]/+server.ts
   const imagePath = join(DATA_PATH, 'device', deviceId, imageId + '.webp');
   if (!existsSync(imagePath)) {
-    return json({ error: 'Image not found' }, { status: 404 });
+    return Response.json({ error: 'Image not found' }, { status: 404 });
   }
 
   const imageBuffer = await readFile(imagePath);

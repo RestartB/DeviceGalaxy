@@ -2,22 +2,23 @@
 FROM --platform=$BUILDPLATFORM node:26.14.0-alpine@sha256:0b8e30cad39525bc7475b098af04fae90f37a981945a51bc129288087ec9129f AS builder
 
 WORKDIR /app
-COPY package*.json pnpm-lock.yaml pnpm-workspace.yaml svelte.config.js tsconfig.json ./
+COPY package*.json pnpm-lock.yaml pnpm-workspace.yaml tsconfig.json ./
 
 RUN npm install -g pnpm
 ENV PNPM_HOME="/pnpm"
 ENV PATH="$PNPM_HOME:$PATH"
 
 RUN mkdir -p /db && touch /db/data.db
-RUN pnpm ci
+RUN pnpm install --frozen-lockfile
 
 COPY . .
 COPY .env.example .env
 
-ARG BUILD_SECRET=building
-ENV BETTER_AUTH_SECRET=$BUILD_SECRET
-
-RUN pnpm run build
+RUN BETTER_AUTH_SECRET=build-only-placeholder \
+    BETTER_AUTH_URL=http://localhost:3000 \
+    SMTP2GO_API_KEY=build-only-placeholder \
+    SMTP2GO_TEMPLATE_ID=build-only-placeholder \
+    pnpm run build
 RUN rm -r /db
 
 

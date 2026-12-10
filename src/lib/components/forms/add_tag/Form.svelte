@@ -26,6 +26,7 @@
     sourceForm,
     {
       validators: zod4Client(newTagSchema),
+      applyAction: false,
       customValidity: false,
       invalidateAll: false,
       validationMethod: 'auto',

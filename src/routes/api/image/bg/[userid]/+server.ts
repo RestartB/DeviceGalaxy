@@ -1,5 +1,3 @@
-import { json } from '@sveltejs/kit';
-
 import { existsSync } from 'fs';
 import { readFile, unlink } from 'fs/promises';
 import { join } from 'path';
@@ -13,19 +11,19 @@ import { DATA_PATH } from '$app/env/private';
 export async function GET({ params }) {
   const userId = params.userid;
   if (!userId) {
-    return json({ message: 'User ID is required' }, { status: 400 });
+    return Response.json({ message: 'User ID is required' }, { status: 400 });
   }
 
   // Get user ID from DB
   const userData = await db.select().from(user).where(eq(user.id, userId)).get();
 
   if (!userData) {
-    return json({ error: 'Image not found' }, { status: 404 });
+    return Response.json({ error: 'Image not found' }, { status: 404 });
   }
 
   const imagePath = join(DATA_PATH, 'bg', userData.id + '.webp');
   if (!userData.backgroundImage || !existsSync(imagePath)) {
-    return json({ error: 'Image not found' }, { status: 404 });
+    return Response.json({ error: 'Image not found' }, { status: 404 });
   }
 
   const imageBuffer = await readFile(imagePath);
@@ -42,20 +40,20 @@ export async function GET({ params }) {
 
 export async function DELETE({ locals, params }) {
   if (!locals.user) {
-    return json({ error: 'Unauthorized' }, { status: 401 });
+    return Response.json({ error: 'Unauthorized' }, { status: 401 });
   }
 
   const userId = params.userid;
   if (!userId) {
-    return json({ message: 'User ID is required' }, { status: 400 });
+    return Response.json({ message: 'User ID is required' }, { status: 400 });
   }
 
   if (userId !== locals.user.id) {
-    return json({ error: 'Forbidden' }, { status: 403 });
+    return Response.json({ error: 'Forbidden' }, { status: 403 });
   }
 
   if (!locals.user.backgroundImage) {
-    return json({ error: 'No background found' }, { status: 404 });
+    return Response.json({ error: 'No background found' }, { status: 404 });
   }
 
   await db.update(user).set({ backgroundImage: '' }).where(eq(user.id, userId));
@@ -64,12 +62,12 @@ export async function DELETE({ locals, params }) {
     if (existsSync(join(DATA_PATH, 'bg', locals.user.id + '.webp'))) {
       await unlink(join(DATA_PATH, 'bg', locals.user.id + '.webp'));
     } else {
-      return json({ error: 'No background found' }, { status: 404 });
+      return Response.json({ error: 'No background found' }, { status: 404 });
     }
 
-    return json({ message: 'Background deleted' }, { status: 200 });
+    return Response.json({ message: 'Background deleted' }, { status: 200 });
   } catch (error) {
     console.error('Error deleting background:', error);
-    return json({ error: 'Failed to delete background' }, { status: 500 });
+    return Response.json({ error: 'Failed to delete background' }, { status: 500 });
   }
 }

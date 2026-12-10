@@ -1,4 +1,4 @@
-import { error, json } from '@sveltejs/kit';
+import { error } from '@sveltejs/kit';
 import { db } from '#lib/server/db/index.ts';
 import { eq, and, sql } from 'drizzle-orm';
 import { userDevices, tags } from '#lib/server/db/schema.ts';
@@ -6,7 +6,7 @@ import { tagActionLimiter } from '#lib/server/limiters/passwordReset.ts';
 
 export async function DELETE(event) {
   if (!event.locals.user) {
-    return json({ error: 'Unauthorized' }, { status: 401 });
+    return Response.json({ error: 'Unauthorized' }, { status: 401 });
   }
 
   if (await tagActionLimiter.isLimited(event))
@@ -14,13 +14,13 @@ export async function DELETE(event) {
 
   const tagId = event.url.searchParams.get('id');
   if (!tagId) {
-    return json({ message: 'Tag ID is required' }, { status: 400 });
+    return Response.json({ message: 'Tag ID is required' }, { status: 400 });
   }
 
   // Validate tagId is a number
   const tagIdInt = parseInt(tagId, 10);
   if (isNaN(tagIdInt)) {
-    return json({ error: 'Invalid tag ID' }, { status: 400 });
+    return Response.json({ error: 'Invalid tag ID' }, { status: 400 });
   }
 
   // Check the tag exists and that it belongs to the user
@@ -31,13 +31,13 @@ export async function DELETE(event) {
     .get();
 
   if (!tagExists) {
-    return json({ error: 'Tag not found' }, { status: 404 });
+    return Response.json({ error: 'Tag not found' }, { status: 404 });
   }
 
   try {
     await db.transaction(async (tx) => {
       if (!event.locals.user) {
-        return json({ error: 'Unauthorized' }, { status: 401 });
+        return Response.json({ error: 'Unauthorized' }, { status: 401 });
       }
 
       // Get all devices with id
@@ -69,9 +69,9 @@ export async function DELETE(event) {
       await tx.delete(tags).where(eq(tags.id, tagIdInt));
     });
 
-    return json({ message: 'Tag deleted successfully' }, { status: 200 });
+    return Response.json({ message: 'Tag deleted successfully' }, { status: 200 });
   } catch (error) {
     console.error('Error deleting tag:', error);
-    return json({ error: 'Failed to delete tag' }, { status: 500 });
+    return Response.json({ error: 'Failed to delete tag' }, { status: 500 });
   }
 }

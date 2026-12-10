@@ -17,8 +17,6 @@
   import Submit from '#lib/components/forms/Submit.svelte';
   import NewTagForm from '#lib/components/forms/add_tag/Form.svelte';
 
-  import { env } from '$env/dynamic/public';
-
   export type AttributeLists = {
     cpus: InferSelectModel<typeof cpus>[];
     gpus: InferSelectModel<typeof gpus>[];
@@ -59,6 +57,7 @@
     validateForm
   } = superForm(sourceForm, {
     validators: zod4Client(editDeviceSchema),
+    applyAction: false,
     dataType: 'json',
     customValidity: false,
     validationMethod: 'auto',

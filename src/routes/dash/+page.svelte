@@ -2,7 +2,7 @@
   // Get session from props
   const { data } = $props();
 
-  import { goto } from '$app/navigation';
+  import { refreshAll } from '$app/navigation';
   import { resolve } from '$app/paths';
 
   import AddDeviceForm from '#lib/components/forms/add_device/Form.svelte';
@@ -13,10 +13,6 @@
 
   let createDevicePopupOpen = $state(false);
   let createTagPopupOpen = $state(false);
-
-  function refreshAll() {
-    goto(resolve('dash'));
-  }
 </script>
 
 <svelte:head>

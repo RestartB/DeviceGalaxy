@@ -1,15 +1,15 @@
 import { eq } from 'drizzle-orm';
-import { db } from '$lib/server/db';
-import { user } from '$lib/server/db/schema';
+import { db } from '#lib/server/db/index.ts';
+import { user } from '#lib/server/db/schema.ts';
 
 import { error, redirect } from '@sveltejs/kit';
 
-import { env } from '$env/dynamic/public';
+import { PUBLIC_BASE_DOMAIN } from '$app/env/public';
 
 export async function GET(event) {
   const hostname = event.url.hostname;
 
-  const baseDomain = env.PUBLIC_BASE_DOMAIN || 'devicegalaxy.me';
+  const baseDomain = PUBLIC_BASE_DOMAIN || 'devicegalaxy.me';
   const subdomain = hostname.replace(`.${baseDomain}`, '').replace(baseDomain, '');
 
   if (!subdomain || subdomain === hostname) {

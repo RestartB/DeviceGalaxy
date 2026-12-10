@@ -58,7 +58,7 @@
         return;
       }
 
-      goto(resolve('dash'), { invalidateAll: true, replaceState: true, state: {} });
+      goto(resolve('dash'), { refreshAll: true, replace: true, state: {} });
     } catch {
       error = 'An unexpected error occurred. Please try again.';
     } finally {

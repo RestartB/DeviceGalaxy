@@ -17,8 +17,6 @@
   import Submit from '#lib/components/forms/Submit.svelte';
   import NewTagForm from '#lib/components/forms/add_tag/Form.svelte';
 
-  import { env } from '$env/dynamic/public';
-
   type CPU = InferSelectModel<typeof cpus>;
   type GPU = InferSelectModel<typeof gpus>;
   type Memory = InferSelectModel<typeof memory>;
@@ -55,6 +53,7 @@
   const { form, errors, allErrors, message, submitting, delayed, timeout, enhance, validateForm } =
     superForm(sourceForm, {
       validators: zod4Client(newDeviceSchema),
+      applyAction: false,
       dataType: 'json',
       customValidity: false,
       validationMethod: 'auto',

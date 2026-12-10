@@ -1,4 +1,3 @@
-import { json } from '@sveltejs/kit';
 import { db } from '#lib/server/db/index.ts';
 import { eq, asc, desc, count, and, inArray, like, sql } from 'drizzle-orm';
 import {
@@ -17,7 +16,7 @@ export async function GET({ locals, url }) {
   const shareId = url.searchParams.get('share');
 
   if (!locals.user && !shareId) {
-    return json({ error: 'Unauthorized' }, { status: 401 });
+    return Response.json({ error: 'Unauthorized' }, { status: 401 });
   }
 
   // Check for share in database
@@ -26,11 +25,11 @@ export async function GET({ locals, url }) {
     share = await db.select().from(shares).where(eq(shares.id, shareId)).get();
 
     if (!share) {
-      return json({ error: 'Share not found' }, { status: 404 });
+      return Response.json({ error: 'Share not found' }, { status: 404 });
     }
 
     if (share.type !== 0) {
-      return json({ error: 'Unauthorized' }, { status: 401 });
+      return Response.json({ error: 'Unauthorized' }, { status: 401 });
     }
   }
 
@@ -212,13 +211,13 @@ export async function GET({ locals, url }) {
       .from(userDevices)
       .where(and(...conditions));
 
-    return json({
+    return Response.json({
       devices: matchedDevices,
       found: matchedDevices.length,
       totalDevices: totalCount[0].count
     });
   } catch (error) {
     console.error('Error fetching devices:', error);
-    return json({ error: 'Failed to fetch devices' }, { status: 500 });
+    return Response.json({ error: 'Failed to fetch devices' }, { status: 500 });
   }
 }
