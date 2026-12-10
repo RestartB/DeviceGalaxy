@@ -21,10 +21,7 @@ export async function generateShareId() {
   return shareId;
 }
 
-export async function verifyTurnstile(token: string, ip: string): Promise<boolean> {
-  console.log('Verifying Turnstile token:', token);
-  console.log('IP:', ip);
-
+export async function verifyTurnstile(token: string): Promise<boolean> {
   if (!token || token.trim() === '') {
     console.error('Turnstile verification failed: Empty token');
     return false;
