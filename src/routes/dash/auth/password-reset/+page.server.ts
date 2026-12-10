@@ -33,10 +33,7 @@ export const actions = {
     if (PUBLIC_TURNSTILE_ENABLED.toLowerCase() === 'true') {
       if (form.data['cf-turnstile-response']) {
         // Verify Turnstile token
-        const isValid = await verifyTurnstile(
-          form.data['cf-turnstile-response'],
-          event.request.headers.get('cf-connecting-ip') || ''
-        );
+        const isValid = await verifyTurnstile(form.data['cf-turnstile-response']);
         if (!isValid) {
           return error(400, 'Invalid Turnstile token. Please try again.');
         }
