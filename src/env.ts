@@ -3,10 +3,6 @@ import { z } from 'zod';
 
 const requiredString = z.string().trim().min(1);
 const optionalString = z.string().default('');
-const limit = z
-  .string()
-  .regex(/^\d+$/)
-  .refine((value) => Number.isSafeInteger(Number(value)));
 
 export const variables = defineEnvVars({
   PUBLIC_BASE_DOMAIN: {
@@ -18,8 +14,8 @@ export const variables = defineEnvVars({
   },
   DATA_PATH: { schema: requiredString },
   DATABASE_PATH: { schema: requiredString },
-  TAG_LIMIT: { schema: limit.default('200') },
-  DEVICE_LIMIT: { schema: limit.default('500') },
+  TAG_LIMIT: { schema: z.coerce.number<string>().int().min(1).default(200) },
+  DEVICE_LIMIT: { schema: z.coerce.number<string>().int().min(1).default(500) },
   IPINFO_TOKEN: { schema: optionalString },
   PUBLIC_TURNSTILE_ENABLED: {
     public: true,

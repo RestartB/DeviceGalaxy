@@ -57,7 +57,7 @@ export const actions = {
       .where(eq(userDevices.userId, event.locals.user.id))
       .get();
 
-    if (deviceCount && deviceCount.count >= parseInt(DEVICE_LIMIT)) {
+    if (deviceCount && deviceCount.count >= DEVICE_LIMIT) {
       return error(403, `Device limit reached. You can only have up to ${DEVICE_LIMIT} devices.`);
     }
 

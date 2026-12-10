@@ -53,7 +53,7 @@ export const actions = {
       .where(eq(tags.userId, event.locals.user.id))
       .get();
 
-    if (tagCount && tagCount.count >= parseInt(TAG_LIMIT)) {
+    if (tagCount && tagCount.count >= TAG_LIMIT) {
       return error(403, `Tag limit reached. You can only have up to ${TAG_LIMIT} tags.`);
     }
 
