@@ -46,8 +46,8 @@ importers:
         version: 2.0.11
     devDependencies:
       '@castlenine/svelte-qrcode':
-        specifier: 2.3.0
-        version: 2.3.0(svelte@5.60.2(@typescript-eslint/types@8.75.0))
+        specifier: 4.0.2
+        version: 4.0.2(svelte@5.60.2(@typescript-eslint/types@8.75.0))
       '@eslint/compat':
         specifier: 2.1.1
         version: 2.1.1(eslint@10.16.0(jiti@2.7.0))
@@ -227,10 +227,10 @@ packages:
   '@cacheable/utils@2.5.0':
     resolution: {integrity: sha512-buipgOVDkkPXNR5+xBpDw7Zk2n1EvU7qBJCNUcL7rhQ//kfpOXPAvQ511Os0vpLYJ1pZnvudNytkQt2hst3wqA==}
 
-  '@castlenine/svelte-qrcode@2.3.0':
-    resolution: {integrity: sha512-1YO6tL63gjbCuBkhd/PyMMFbjFD6gO6TJjvq5Ucfs5+0s13oDfiUyxO15kjR11enG7O/A2R0WBuc4bfdMqjTJQ==}
+  '@castlenine/svelte-qrcode@4.0.2':
+    resolution: {integrity: sha512-QDwMca8idG3BQK9Na6KsNpN1H46IoTePFG+ksWXG7nx5OwORxFOSFzDsBjlIFQWFqt8rfPk5CRmo7KqIRStrIg==}
     peerDependencies:
-      svelte: '>=3.54.0'
+      svelte: ^5.25.6
 
   '@drizzle-team/brocli@0.10.2':
     resolution: {integrity: sha512-z33Il7l5dKjUgGULTqBsQBQwckHh5AbIuxhdsIxDDiZAzBOrZO6q9ogcWC65kU382AfynTfgNumVcNIjuIua6w==}
@@ -2635,7 +2635,7 @@ snapshots:
       hashery: 1.5.1
       keyv: 5.6.0
 
-  '@castlenine/svelte-qrcode@2.3.0(svelte@5.60.2(@typescript-eslint/types@8.75.0))':
+  '@castlenine/svelte-qrcode@4.0.2(svelte@5.60.2(@typescript-eslint/types@8.75.0))':
     dependencies:
       svelte: 5.60.2(@typescript-eslint/types@8.75.0)
 
