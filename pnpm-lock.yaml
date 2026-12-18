@@ -67,14 +67,14 @@ importers:
         specifier: 4.3.0
         version: 4.3.0
       prettier:
-        specifier: 3.10.2
-        version: 3.10.2
+        specifier: 3.10.3
+        version: 3.10.3
       prettier-plugin-svelte:
         specifier: 4.2.0
-        version: 4.2.0(prettier@3.10.2)(svelte@5.61.0(@typescript-eslint/types@8.75.0))
+        version: 4.2.0(prettier@3.10.3)(svelte@5.61.0(@typescript-eslint/types@8.75.0))
       prettier-plugin-tailwindcss:
         specifier: 0.8.1
-        version: 0.8.1(prettier-plugin-svelte@4.2.0(prettier@3.10.2)(svelte@5.61.0(@typescript-eslint/types@8.75.0)))(prettier@3.10.2)
+        version: 0.8.1(prettier-plugin-svelte@4.2.0(prettier@3.10.3)(svelte@5.61.0(@typescript-eslint/types@8.75.0)))(prettier@3.10.3)
       svelte:
         specifier: 5.61.0
         version: 5.61.0(@typescript-eslint/types@8.75.0)
@@ -2592,8 +2592,8 @@ packages:
       prettier-plugin-svelte:
         optional: true
 
-  prettier@3.10.2:
-    resolution: {integrity: sha512-VQGIFOC0JNYLvfT57+Tre9wvgpc1Njx0JcnTDwRD6IFQGPTfPMghvi2A7gSwa/I0emKTK4KpBIN4mWYHyCDNDQ==}
+  prettier@3.10.3:
+    resolution: {integrity: sha512-BTnIlluKDaNehpeqxmLdnGWzqQymkp9A7bk0oPcKBeXaTGreVa0Kc/Wmu/T1baKNCbxvDPBVCaRP4ZGCfL16QA==}
     engines: {node: '>=14'}
     hasBin: true
 
@@ -3164,7 +3164,7 @@ snapshots:
       drizzle-orm: 0.41.0(@prisma/client@5.22.0)(@types/pg@8.23.1)(better-sqlite3@12.11.1)(kysely@0.28.20)(pg@8.23.1)(postgres@4.3.0)
       open: 10.2.0
       pg: 8.23.1
-      prettier: 3.10.2
+      prettier: 3.10.3
       prompts: 2.4.2
       semver: 7.8.6
       yocto-spinner: 0.2.3
@@ -4876,18 +4876,18 @@ snapshots:
 
   prelude-ls@1.2.1: {}
 
-  prettier-plugin-svelte@4.2.0(prettier@3.10.2)(svelte@5.61.0(@typescript-eslint/types@8.75.0)):
+  prettier-plugin-svelte@4.2.0(prettier@3.10.3)(svelte@5.61.0(@typescript-eslint/types@8.75.0)):
     dependencies:
-      prettier: 3.10.2
+      prettier: 3.10.3
       svelte: 5.61.0(@typescript-eslint/types@8.75.0)
 
-  prettier-plugin-tailwindcss@0.8.1(prettier-plugin-svelte@4.2.0(prettier@3.10.2)(svelte@5.61.0(@typescript-eslint/types@8.75.0)))(prettier@3.10.2):
+  prettier-plugin-tailwindcss@0.8.1(prettier-plugin-svelte@4.2.0(prettier@3.10.3)(svelte@5.61.0(@typescript-eslint/types@8.75.0)))(prettier@3.10.3):
     dependencies:
-      prettier: 3.10.2
+      prettier: 3.10.3
     optionalDependencies:
-      prettier-plugin-svelte: 4.2.0(prettier@3.10.2)(svelte@5.61.0(@typescript-eslint/types@8.75.0))
+      prettier-plugin-svelte: 4.2.0(prettier@3.10.3)(svelte@5.61.0(@typescript-eslint/types@8.75.0))
 
-  prettier@3.10.2: {}
+  prettier@3.10.3: {}
 
   prompts@2.4.2:
     dependencies:
