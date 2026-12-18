@@ -15,8 +15,8 @@ importers:
         specifier: 0.18.0
         version: 0.18.0
       '@lucide/svelte':
-        specifier: 1.91.0
-        version: 1.91.0(svelte@5.61.0(@typescript-eslint/types@8.75.0))
+        specifier: 1.92.0
+        version: 1.92.0(svelte@5.61.0(@typescript-eslint/types@8.75.0))
       '@types/cloudflare-turnstile':
         specifier: 0.2.2
         version: 0.2.2
@@ -1018,8 +1018,8 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@lucide/svelte@1.91.0':
-    resolution: {integrity: sha512-o/xI0YhNkMQrsvfRsYpIvIqYa62Z/1R5nXnsHISLUBJGKG47esEPv5wssKdEuqB06Lb0l47ivXxoY/qYamUAHQ==}
+  '@lucide/svelte@1.92.0':
+    resolution: {integrity: sha512-dcz3GF3CRZ16nEGV4wp8XwZNvoJLr8ccqKu3+XSn2DlYbWU6AL7C1CfCGfz9txtKX/REC9D+M5fBby5piY/Big==}
     peerDependencies:
       svelte: ^5
 
@@ -3137,7 +3137,7 @@ snapshots:
   '@libsql/win32-x64-msvc@0.5.29':
     optional: true
 
-  '@lucide/svelte@1.91.0(svelte@5.61.0(@typescript-eslint/types@8.75.0))':
+  '@lucide/svelte@1.92.0(svelte@5.61.0(@typescript-eslint/types@8.75.0))':
     dependencies:
       svelte: 5.61.0(@typescript-eslint/types@8.75.0)
 
