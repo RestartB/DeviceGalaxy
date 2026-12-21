@@ -6,6 +6,9 @@
   "prConcurrentLimit": 10,
   "ignoreDeps": ["restartb/devicegalaxy"],
   "baseBranchPatterns": ["master", "v2"],
+  "lockFileMaintenance": {
+    "minimumReleaseAge": null
+  },
   "packageRules": [
     {
       "description": "Automerge non-major updates",
