@@ -11,6 +11,7 @@ Dockerfile
 .prettierignore
 .prettierrc
 eslint.config.js
+renovate.json
 .eslintrc.cjs
 .graphqlrc
 
