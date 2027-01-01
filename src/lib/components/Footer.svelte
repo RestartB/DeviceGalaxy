@@ -22,7 +22,7 @@
       ></enhanced:img>
       <div>
         <h1 class="font-bold" translate="no">DeviceGalaxy</h1>
-        <p class="mt-1 text-sm font-light">2026, <span translate="no">Restart</span></p>
+        <p class="mt-1 text-sm font-light">2027, <span translate="no">Restart</span></p>
       </div>
     </div>
 
