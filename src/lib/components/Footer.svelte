@@ -8,7 +8,7 @@
 >
   <nav class="mx-auto flex w-full max-w-7xl flex-wrap items-center justify-between gap-2 p-2 px-4">
     <p class="font-bold">
-      © 2026, <a
+      © 2027, <a
         href="https://restartb.xyz"
         class="font-normal transition-all hover:font-bold hover:text-zinc-700 hover:dark:text-zinc-300"
       >
